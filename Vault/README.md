@@ -70,7 +70,7 @@ Rebuild and deploy the wiki with:
 .\scripts\deploy-local.ps1
 ```
 
-The script builds the wiki in a temporary directory, copies it into `site`, and regenerates the SOD Word download with Quarto. It then deploys the site to `C:\Source\Repos\WebServer\sites\SOD-MCP` and verifies the homepage, solution overview, and both Word downloads over HTTP. Start the existing webserver container separately if it is not running. The script does not restart the container or remove old files from the destination.
+The script builds the wiki in a temporary directory, copies it into `site`, and regenerates the SOD Word download with Quarto. It also publishes the historical research Word document if that source file is present. It then deploys the site to `C:\Source\Repos\WebServer\sites\SOD-MCP` and verifies the homepage, solution overview, and available Word downloads over HTTP. Start the existing webserver container separately if it is not running. The script does not restart the container or remove old files from the destination.
 
 ## GitHub Pages deployment
 

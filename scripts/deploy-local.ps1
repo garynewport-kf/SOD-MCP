@@ -11,6 +11,7 @@ $index = Join-Path $site 'index.html'
 $overview = Join-Path $site 'projects\Knight Frank Research MCP Server\index.html'
 $docx = Join-Path $site 'projects\Knight Frank Research MCP Server\Knight-Frank-Research-MCP-SOD.docx'
 $researchDocx = Join-Path $site 'projects\Knight Frank Research MCP Server\research\Knight Frank Research MCP Server - Documentation.docx'
+$researchDocxSource = Join-Path (Split-Path $PSScriptRoot -Parent) 'Vault\projects\Knight Frank Research MCP Server\research\Knight Frank Research MCP Server - Documentation.docx'
 
 if (-not (Test-Path -LiteralPath $sites -PathType Container)) {
     throw "Webserver sites directory not found at $sites."
@@ -113,6 +114,14 @@ function Generate-SodWordDocument {
 
 Generate-SodWordDocument
 
+if (Test-Path -LiteralPath $researchDocxSource -PathType Leaf) {
+    $researchDocxDir = Split-Path $researchDocx -Parent
+    if (-not (Test-Path -LiteralPath $researchDocxDir -PathType Container)) {
+        New-Item -ItemType Directory -Path $researchDocxDir | Out-Null
+    }
+    Copy-Item -LiteralPath $researchDocxSource -Destination $researchDocx -Force
+}
+
 & robocopy $site $destination /E /XJ /R:2 /W:1 /NFL /NDL /NJH /NJS
 if ($LASTEXITCODE -ge 8) {
     throw "Site copy failed with robocopy exit code $LASTEXITCODE."
@@ -186,6 +195,8 @@ function Test-ServedFile {
 $siteBaseUrl = $SiteUrl.TrimEnd('/')
 Test-ServedFile $overview "$siteBaseUrl/projects/Knight%20Frank%20Research%20MCP%20Server/" 'solution overview page'
 Test-ServedFile $docx "$siteBaseUrl/projects/Knight%20Frank%20Research%20MCP%20Server/Knight-Frank-Research-MCP-SOD.docx" 'downloadable SOD'
-Test-ServedFile $researchDocx "$siteBaseUrl/projects/Knight%20Frank%20Research%20MCP%20Server/research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx" 'research documentation'
+if (Test-Path -LiteralPath $researchDocx -PathType Leaf) {
+    Test-ServedFile $researchDocx "$siteBaseUrl/projects/Knight%20Frank%20Research%20MCP%20Server/research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx" 'research documentation'
+}
 
 Write-Host "Deployed and verified site and Word documents: $SiteUrl"
