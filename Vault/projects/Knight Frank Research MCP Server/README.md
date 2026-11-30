@@ -12,7 +12,7 @@
 - **Access addendum:** [developer and business-user access through Microsoft 365 and Azure](architecture/mcp-access-addendum.md).
 - **POC:** [proof-of-concept status and validation](poc/README.md).
 
-The [consolidated Word document](research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx) is a historical snapshot and predates James Pryor's clarifications. Use the current pages for the latest scope and status.
+<a href="research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx">The consolidated Word document</a> is a historical snapshot and predates James Pryor's clarifications. Use the current pages for the latest scope and status.
 
 | Document field | Value |
 |---|---|
