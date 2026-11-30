@@ -1,0 +1,1258 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Architecture, process, and business documentation for Knight Frank Hub">
+      
+      
+      
+      
+        <link rel="prev" href="../../research/macrobond/">
+      
+      
+        <link rel="next" href="../azure-mcp-sql-architecture/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>As-is Azure architecture - KF Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/header.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#as-is-azure-architecture-research-mcp" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="KF Documentation" class="md-header__button md-logo" aria-label="KF Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">KF Documentation</span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              As-is Azure architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <a class="md-header__button sod-download" href="../../Knight-Frank-Research-MCP-SOD.docx" download aria-label="Download Solution Overview Document (Word)">
+      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span>
+      <span class="sod-download__full">Download SOD</span>
+      <span class="sod-download__short">SOD</span>
+    </a>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="KF Documentation" class="md-nav__button md-logo" aria-label="KF Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KF Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knight Frank Research MCP Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knight Frank Research MCP Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview and research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview and research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solution Overview Document
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/mcp-servers-fastapi-fastmcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP, FastAPI, and FastMCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/oxford-economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oxford Economics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/macrobond/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Macrobond
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture and design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture and design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    As-is Azure architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    As-is Azure architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-style-as-is-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C4-style as-is view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-infrastructure-and-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure infrastructure and connections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource inventory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interfaces-and-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaces and access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-or-unverified-security-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing or unverified security controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-or-unverified-audit-and-operational-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing or unverified audit and operational reporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-azure-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Azure costs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-and-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence and follow-up
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../azure-mcp-sql-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    To-be Azure architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-access-addendum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User access addendum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof of concept
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proof of concept
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../poc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POC status and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-style-as-is-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C4-style as-is view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-infrastructure-and-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure infrastructure and connections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource inventory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interfaces-and-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaces and access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-or-unverified-security-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing or unverified security controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-or-unverified-audit-and-operational-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing or unverified audit and operational reporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-azure-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current Azure costs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-and-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence and follow-up
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="as-is-azure-architecture-research-mcp">As-is Azure architecture: Research MCP</h1>
+<blockquote>
+<p><strong>Internal only.</strong> This is a point-in-time, read-only assessment on 2026-11-25, not a complete security audit. It covers subscription <code>00a39c18-f62a-412a-b937-f55dcefa917d</code>, resource group <code>rg-kfr-foundry-poc-fea-ne</code>, the supplied Research endpoints, and stakeholder statements. It does not establish relationships merely because resources share a resource group. See the <a href="../azure-mcp-sql-architecture/">to-be architecture</a> for proposed changes.</p>
+</blockquote>
+<h2 id="context-and-evidence">Context and evidence</h2>
+<p>James Pryor describes an internal Research MCP proof of concept and daily Azure / Databricks jobs moving Parquet data to Blob Storage. That pipeline is stakeholder-reported: the job, source workspace, destination account and end-to-end execution were not verified in this assessment.</p>
+<p>Azure management-plane reads identified the resources and settings below. Anonymous requests returned HTTP 200 from each of the supplied catalogue and index APIs and HTTP 401 for MCP initialization. These are point-in-time observations from the inspection environment, not evidence of all possible network paths or application-level controls.</p>
+<p>The Function App's deployed source and the Foundry project agent definitions were unavailable to the inspection identity during the preceding review. The Foundry agent read was denied and the deployment container did not grant Blob data read access. Their implementation, credentials, data access, and any Foundry-to-MCP connection therefore remain unverified. No keys or connection strings were retrieved.</p>
+<h2 id="c4-style-as-is-view">C4-style as-is view</h2>
+<p>Solid arrows denote an observed resource relationship or successful request; dotted arrows identify supplied or stakeholder-reported relationships which have not been independently traced.</p>
+<pre class="mermaid"><code>flowchart LR
+    U["HTTP caller&lt;br/&gt;inspection environment"] --&gt;|HTTPS: catalogue and index| APP
+    MCP["MCP-capable client&lt;br/&gt;compatibility unverified"] -.-&gt;|supplied MCP endpoint| APP
+    subgraph RG["Inspected resource group"]
+        APP["Azure Functions: piri-ranking-api&lt;br/&gt;UK South, Python 3.14"]
+        PLAN["Flex Consumption plan&lt;br/&gt;ASP-rgkfrfoundrypocfeane-a88a"]
+        PKG["Storage: rgkfrfoundrypocfeanb739&lt;br/&gt;deployment package container"]
+        DATA["Storage: kfresearchmcp&lt;br/&gt;Research data relationship unverified"]
+        SQL["Azure SQL: mcp-database-server / mcp-database&lt;br/&gt;MCP relationship unverified"]
+        FOUNDRY["Foundry: mf-foundry-poc / mi-agent&lt;br/&gt;West Europe"]
+        OTHER["Other Function App, storage,&lt;br/&gt;Search and Document Intelligence"]
+        APP --&gt;|hosted on| PLAN
+        APP --&gt;|configured deployment package| PKG
+    end
+    JOB["Azure / Databricks daily jobs&lt;br/&gt;stakeholder-reported"]
+    BLOB["Parquet in Azure Blob Storage&lt;br/&gt;destination not independently identified"]
+    JOB -.-&gt;|reported daily migration| BLOB
+    APP -.-&gt;|reported Research data access;&lt;br/&gt;actual storage path not verified| BLOB</code></pre>
+<p>The SQL database, Foundry project, <code>kfresearchmcp</code> account, and second Function App exist, but no connection between them and the Research MCP has been established. A resource's presence does not establish that it is used.</p>
+<h2 id="azure-infrastructure-and-connections">Azure infrastructure and connections</h2>
+<p><img alt="As-is Azure infrastructure showing observed and reported connections" src="../azure-mcp-as-is-infrastructure.svg" /></p>
+<p>The diagram uses the same Azure service icons and <a href="../azure-icon-license.txt">licence</a> as the to-be view. Solid arrows identify observed relationships; dashed arrows identify supplied or stakeholder-reported connections without a verified end-to-end session or data path. Unconnected resources are shown for context, not as confirmed Research MCP dependencies.</p>
+<h2 id="resource-inventory">Resource inventory</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Observed configuration / relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>piri-ranking-api</code></td>
+<td>Running Linux Function App in UK South, Python 3.14, system-assigned identity, Flex Consumption plan <code>ASP-rgkfrfoundrypocfeane-a88a</code> (<code>FC1</code>). Configured maximum 100 instances and 512 MB per instance; this is configuration, not measured capacity. HTTPS-only; minimum TLS 1.2; public network access enabled.</td>
+</tr>
+<tr>
+<td><code>rgkfrfoundrypocfeanb739</code></td>
+<td>UK South Standard LRS storage account. Its Blob container is configured as the Function App's deployment-package location; this does not establish where Research data is stored.</td>
+</tr>
+<tr>
+<td><code>kfresearchmcp</code></td>
+<td>UK South Standard LRS storage account. Its contents and relationship to the Research service were not inspected.</td>
+</tr>
+<tr>
+<td><code>mcp-database-server</code> / <code>mcp-database</code></td>
+<td>UK South Azure SQL logical server and online serverless General Purpose database (<code>GP_S_Gen5</code>); server public network access enabled, minimum TLS 1.2, database zone redundancy disabled. The system <code>master</code> database also exists. SQL firewall rules, data, usage and app connectivity were not inspected.</td>
+</tr>
+<tr>
+<td><code>mf-foundry-poc</code> / <code>mi-agent</code></td>
+<td>Foundry account and project in West Europe; account <code>S0</code>, system-assigned identity, public network access enabled. Model deployments exist; agent definitions and Research MCP connections were not verified.</td>
+</tr>
+<tr>
+<td><code>safoundrypoc</code>, <code>aisearchservice-foundry-poc</code>, <code>difoundry-poc</code></td>
+<td>Foundry-group storage in West Europe (<code>Standard_RAGRS</code>), Search in UK South (<code>free</code>), and Cognitive Services in UK South (<code>F0</code>). Their roles in this project were not verified.</td>
+</tr>
+<tr>
+<td><code>Knight-Frank-Research-Internal</code>, <code>ASP-rgkfrfoundrypocfeane-87b5</code>, <code>rgkfrfoundrypocfeana8bc</code></td>
+<td>A second running Python 3.14 Function App, Flex Consumption plan and storage account in UK South. The app-to-plan association is confirmed; its relationship to the first app and storage account is unverified.</td>
+</tr>
+<tr>
+<td>Metric alerts</td>
+<td>Eleven enabled metric alerts were listed: CPU, memory, disk queue and HTTP queue for each plan; storage availability for the two plan-associated storage accounts and <code>kfresearchmcp</code>. The inspected definitions referenced no action groups. Other notification mechanisms and alert effectiveness were not verified.</td>
+</tr>
+</tbody>
+</table>
+<p>All four listed storage accounts reported public network access enabled, network default action <code>Allow</code>, minimum TLS 1.2, shared-key access allowed, and anonymous Blob public access disabled. Public network access is not equivalent to anonymous access to the stored data.</p>
+<p>No virtual networks, private endpoints or action groups were listed <strong>in this resource group</strong>. Network resources in other groups or subscriptions were not inventoried. No resource-level diagnostic settings were listed on the Research Function App, <code>kfresearchmcp</code>, SQL server, or Foundry account; child-resource diagnostics, application telemetry and destinations elsewhere were not assessed.</p>
+<h2 id="interfaces-and-access">Interfaces and access</h2>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Observed setting / behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP <code>getAvailableIndices</code>, <code>getIndex</code></td>
+<td>Both HTTP triggers are configured <code>ANONYMOUS</code>; each returned HTTP 200 without credentials during inspection. App Service authentication was disabled. This does not establish whether other application-level controls exist, but the tested calls did not demonstrate internal-user enforcement.</td>
+</tr>
+<tr>
+<td>MCP <code>search_available_indices</code>, <code>return_index</code></td>
+<td>Two MCP tool triggers are registered. <code>return_index</code> requires <code>series</code> and accepts optional date bounds. The endpoint rejected an anonymous initialization request with HTTP 401; its full mechanism and an authenticated session were not verified.</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>The configured origins were <code>https://portal.azure.com</code> and <code>http://localhost:8080</code>. An HTTP response allowed the local origin but did not allow <code>https://newportg.github.io</code>. CORS controls browser access, not caller authentication.</td>
+</tr>
+<tr>
+<td>AI clients</td>
+<td>No specific product/version, successful MCP session, or Foundry integration has been verified. The Research Explorer uses the HTTP APIs and is not an MCP client.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="missing-or-unverified-security-controls">Missing or unverified security controls</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Evidence and gap</th>
+<th>Required follow-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal-user access</td>
+<td>Both HTTP routes returned data to requests without credentials; App Service authentication was disabled. The intended internal-only restriction was not demonstrated for those requests.</td>
+<td>Establish and test approved identity and authorization controls for both HTTP and MCP paths, including direct-backend access.</td>
+</tr>
+<tr>
+<td>MCP and dataset authorization</td>
+<td>Anonymous MCP initialization returned 401, but the mechanism, authenticated session, user identity, and dataset-level permissions were not verified.</td>
+<td>Review source and configuration; test approved and denied users, service identities, clients, and datasets.</td>
+</tr>
+<tr>
+<td>Network boundaries</td>
+<td>Function App, storage accounts, SQL server and Foundry account reported public network access enabled. The inspection did not establish all firewall rules or external network paths.</td>
+<td>Map real network paths and apply approved ingress, egress and private-connectivity controls where appropriate; verify they cannot be bypassed.</td>
+</tr>
+<tr>
+<td>Credentials and service access</td>
+<td>The four storage accounts allow shared-key access; the Function App has a system-assigned identity, but its permissions and data-access method were not assessed. A key was previously shared in the project conversation.</td>
+<td>Review least-privilege access and service dependencies; rotate the shared key through the approved process and reduce key use where supported.</td>
+</tr>
+<tr>
+<td>Data and recovery</td>
+<td>The Research data account, refresh job, data permissions, backup arrangements and restore tests are not confirmed.</td>
+<td>Trace the complete data path and assign owners; verify approved datasets, recovery controls and restore evidence.</td>
+</tr>
+</tbody>
+</table>
+<p>These are observed gaps or unverified controls, not findings of exploitation or a completed compliance assessment. Public network access alone does not establish that stored data is anonymously accessible.</p>
+<h2 id="missing-or-unverified-audit-and-operational-reporting">Missing or unverified audit and operational reporting</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Evidence and gap</th>
+<th>Required follow-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resource diagnostics</td>
+<td>No resource-level diagnostic settings were listed on the four inspected resources: Research Function App, <code>kfresearchmcp</code>, SQL server and Foundry account. Child-resource diagnostics and external telemetry destinations were not assessed.</td>
+<td>Identify the actual audit and telemetry sources, destinations, permissions, retention and coverage; do not infer that no logs exist anywhere.</td>
+</tr>
+<tr>
+<td>Access and diagnostic logging</td>
+<td>User identity, access decisions, dataset activity, administrative changes and log retention were not verified. Adem Certel confirmed that normal access monitoring and diagnostic logging are sufficient; no additional project-specific audit requirements were requested.</td>
+<td>Identify the actual logging sources, destinations and coverage; verify privacy controls, access and retention without assuming logs are absent outside the inspected scope.</td>
+</tr>
+<tr>
+<td>Alerts and escalation</td>
+<td>Eleven enabled metric-alert definitions referenced no action groups. Other notification mechanisms, recipients, escalation and alert delivery were not verified.</td>
+<td>Confirm and test alert routing, acknowledgement, escalation and alternative notification mechanisms.</td>
+</tr>
+<tr>
+<td>Service and data reporting</td>
+<td>Usage, error and latency reporting, refresh success, data freshness, recovery tests and incident reporting were not verified. Research teams own data quality; the app surfaces published data without assessing it.</td>
+<td>Verify service telemetry and whether source / freshness metadata is available. Research teams handle data-quality issues; the named contact and reporting process are not specified.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../azure-mcp-sql-architecture/#reporting-alerting-and-audit-procedures">to-be architecture</a> proposes the reporting and security procedures; they are not established as implemented.</p>
+<h2 id="current-azure-costs">Current Azure costs</h2>
+<p><strong>Snapshot: 2026-11-25, month to date.</strong> Azure Cost Management returned <strong>GBP 104.90</strong> in actual pre-tax charges for the inspected resource group, from 1 November to the query date. This is a point-in-time reported-usage snapshot, not an invoice, monthly forecast, or the cost of the Research MCP alone. Usage and charges can arrive late or be adjusted.</p>
+<table>
+<thead>
+<tr>
+<th>Cost Management service</th>
+<th style="text-align: right;">Actual pre-tax cost, GBP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Database</td>
+<td style="text-align: right;">97.29</td>
+</tr>
+<tr>
+<td>Microsoft Defender for Cloud</td>
+<td style="text-align: right;">6.75</td>
+</tr>
+<tr>
+<td>Azure Monitor</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td style="text-align: right;">0.19</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td style="text-align: right;">Less than 0.01</td>
+</tr>
+<tr>
+<td>Azure App Service, Functions, Azure Cognitive Search</td>
+<td style="text-align: right;">0.00 reported</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>104.90</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Values are rounded individually; the total is calculated from unrounded amounts. The resource-level response attributed the SQL Database charge to <code>mcp-database</code> and GBP 6.53 of the Defender charge to <code>mcp-database-server</code>. Neither resource has been confirmed as a Research MCP dependency. A reported zero does not establish that a service will always be free.</p>
+<p>This scope includes other resources in the group and excludes shared or external resources, such as Databricks jobs or services billed in other groups or subscriptions. It may also omit charges not yet available or not allocated to this group. Confirm ownership, shared-cost allocation, billing scope, reporting currency and complete-month costs before using these figures as a budget or service estimate.</p>
+<h2 id="evidence-and-follow-up">Evidence and follow-up</h2>
+<p>Inventory: Azure Resource Manager resource listing and read-only Function App, Storage, SQL, Foundry, network and Azure Monitor configuration queries on 2026-11-25. Interface observations: function binding and CORS metadata plus unauthenticated HTTPS requests on the same date. Costs: Azure Cost Management <code>ActualCost</code> / <code>MonthToDate</code>, grouped by service and resource, queried on 2026-11-25. Permissions and scope limitations are noted above.</p>
+<p>Confirm the data lineage and account/container with James Pryor and Toby Merritt; request access to the source and Foundry definitions; identify the owners and actual alert destinations; and inspect diagnostics, retention, backups, networking and controls in their actual resource scopes. Adem Certel confirmed that no additional, project-specific audit requirements are needed beyond normal access monitoring and diagnostic logging.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/mermaid-init.js"></script>
+      
+    
+  </body>
+</html>

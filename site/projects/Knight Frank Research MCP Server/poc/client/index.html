@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Research Explorer | MCP POC</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="insights.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Research Explorer home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>Research <span class="brand-light">Explorer</span><small>MCP PROOF OF CONCEPT</small></span>
+    </a>
+    <div class="header-actions">
+      <span class="connection"><i></i> <span id="connection-status" role="status">Connecting</span></span>
+      <a class="button button-quiet" href="../">Documentation</a>
+      <button class="button button-quiet" id="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">RESEARCH DATA <span class="eyebrow-line"></span> POC WORKSPACE</div>
+        <h1>Research, clearly connected.</h1>
+        <p>Explore the Research index catalogue and view time-series values.</p>
+      </div>
+      <span class="mode-badge"><span aria-hidden="true"></span> RESEARCH API</span>
+    </section>
+
+    <aside class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <span><strong>Internal use only.</strong> This browser POC calls the Research HTTP APIs directly. The server must allow this site's origin and enforce access restrictions.
+        <details><summary>MCP endpoint for an AI environment</summary><code class="endpoint">https://piri-ranking-api-fhach2c3btfee5g2.uksouth-01.azurewebsites.net/runtime/webhooks/mcp</code></details>
+      </span>
+    </aside>
+
+    <section class="workspace" aria-label="Research workspace">
+      <section class="catalogue panel" aria-labelledby="catalogue-title">
+        <div class="panel-heading">
+          <div><div class="section-kicker">DISCOVER</div><h2 id="catalogue-title">Index catalogue</h2></div>
+          <span class="count-pill" id="record-count">0 indices</span>
+        </div>
+        <label class="search-wrap" for="search-input">
+          <span aria-hidden="true">&#9906;</span>
+          <input id="search-input" type="search" aria-label="Search index name or code" placeholder="Search index name or code" autocomplete="off">
+        </label>
+        <label class="filter-label" for="category-filter">Category</label>
+        <select id="category-filter">
+          <option value="">All categories</option>
+        </select>
+        <div class="list-caption"><span>INDEX</span><span>FREQUENCY</span></div>
+        <p id="catalogue-status" class="api-status" role="status" aria-live="polite"></p>
+        <button id="retry-catalogue" class="button button-quiet retry-button" type="button" hidden>Retry catalogue</button>
+        <ul class="index-list" id="index-list" aria-label="Research indices"></ul>
+        <div class="list-foot"><span class="demo-dot"></span> <span id="visible-count">0 shown</span> <span class="divider">/</span> Research catalogue</div>
+      </section>
+
+      <section class="detail panel" aria-label="Index details">
+        <div class="detail-topline">
+          <span class="record-label">RESEARCH DATA <span>/</span> INDEX DETAIL</span>
+          <span class="demo-label">RESEARCH API</span>
+        </div>
+        <div id="empty-detail" class="detail-empty">
+          <span class="empty-glyph" aria-hidden="true">&#8961;</span>
+          <h2 id="detail-heading">Select an index</h2>
+          <p>Choose an index from the catalogue to explore its metadata and values.</p>
+        </div>
+        <div id="index-detail" hidden>
+          <div class="detail-title">
+            <span class="detail-avatar" aria-hidden="true">R</span>
+            <div>
+              <div class="section-kicker">RESEARCH INDEX</div>
+              <h2 id="index-name"></h2>
+              <p id="index-code"></p>
+            </div>
+          </div>
+          <nav class="tabs" aria-label="Index sections"><a href="#metadata-title">Overview</a><a href="#series-title">Time series</a></nav>
+          <div class="content-grid">
+            <section class="info-card" aria-labelledby="metadata-title">
+              <div class="card-title"><span class="card-icon" aria-hidden="true">&#9671;</span><div><h3 id="metadata-title">Index metadata</h3><p>Research catalogue record</p></div></div>
+              <dl class="metadata">
+                <div><dt>CATEGORY</dt><dd id="index-category"></dd></div>
+                <div><dt>FREQUENCY</dt><dd id="index-frequency"></dd></div>
+                <div><dt>CLASS</dt><dd id="index-class"></dd></div>
+                <div><dt>AGGREGATION</dt><dd id="index-aggregation"></dd></div>
+              </dl>
+            </section>
+            <section class="info-card" aria-labelledby="range-title">
+              <div class="card-title"><span class="card-icon" aria-hidden="true">&#9635;</span><div><h3 id="range-title">Select a date range</h3><p>Optional inclusive dates, filtered in the browser</p></div></div>
+              <form id="range-form" novalidate>
+                <fieldset id="range-fields" disabled>
+                <div class="date-fields">
+                  <label>From <input id="start-date" type="date"></label>
+                  <label>To <input id="end-date" type="date"></label>
+                </div>
+                <div class="form-actions"><button class="button button-primary" type="submit">Show values</button><button class="button button-quiet" id="clear-dates" type="button">Clear dates</button></div>
+                </fieldset>
+                <p id="range-message" class="form-message" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </div>
+          <section class="series-card" aria-labelledby="series-title">
+            <div class="series-heading">
+              <div><div class="section-kicker">TIME SERIES</div><h3 id="series-title">Index values</h3><p>Values are returned by the Research API.</p></div>
+              <span class="count-pill" id="point-count"></span>
+            </div>
+            <p id="series-status" class="api-status" role="status" aria-live="polite"></p>
+            <button id="retry-series" class="button button-quiet" type="button" hidden>Retry values</button>
+            <div id="chart" class="chart" role="img" aria-label="Index values over the selected period"></div>
+            <div class="table-wrap">
+              <table><thead><tr><th scope="col">Date</th><th scope="col">Value</th></tr></thead><tbody id="values-body"></tbody></table>
+            </div>
+            <p id="no-values" class="no-values" hidden>No values fall within this date range.</p>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <section class="insights panel" aria-labelledby="insights-title">
+      <div class="insights-heading">
+        <div>
+          <div class="section-kicker">MOCK SERVICE REPORTING</div>
+          <h2 id="insights-title">Performance and access overview</h2>
+          <p id="insights-period"></p>
+        </div>
+        <span class="mock-badge">MOCK DATA</span>
+      </div>
+      <p class="insights-notice" role="note">Illustrative sample only; this dashboard is not connected to service telemetry or access logs. The browser POC has no sign-in or role checks. Proposed MCP reports must enforce approved roles on the server.</p>
+
+      <div class="metric-groups">
+        <section class="metric-group" aria-labelledby="performance-metrics-title">
+          <h3 id="performance-metrics-title">Performance</h3>
+          <div class="metric-grid">
+            <article class="metric-card"><span>Requests</span><strong id="metric-requests">—</strong><small>7-day total</small></article>
+            <article class="metric-card"><span>P95 latency</span><strong id="metric-latency">—</strong><small>Latest sample day</small></article>
+            <article class="metric-card"><span>Availability</span><strong id="metric-availability">—</strong><small>Sample period</small></article>
+            <article class="metric-card"><span>Error rate</span><strong id="metric-error-rate">—</strong><small>Errors / requests</small></article>
+          </div>
+        </section>
+        <section class="metric-group" aria-labelledby="access-metrics-title">
+          <h3 id="access-metrics-title">Access</h3>
+          <div class="metric-grid">
+            <article class="metric-card"><span>Active users</span><strong id="metric-users">—</strong><small>Latest sample day</small></article>
+            <article class="metric-card"><span>Allowed requests</span><strong id="metric-allowed">—</strong><small>7-day total</small></article>
+            <article class="metric-card"><span>Denied requests</span><strong id="metric-denied">—</strong><small>7-day total</small></article>
+            <article class="metric-card"><span>Denial rate</span><strong id="metric-denial-rate">—</strong><small>Denied / requests</small></article>
+          </div>
+        </section>
+      </div>
+
+      <div class="insight-charts">
+        <section class="chart-card" aria-labelledby="latency-chart-title">
+          <div class="chart-card-heading">
+            <div><h3 id="latency-chart-title">Response performance</h3><p>Daily P95 latency, milliseconds</p></div>
+          </div>
+          <div id="latency-chart" class="insight-chart" role="img" aria-label="Mock daily P95 response latency in milliseconds"></div>
+        </section>
+        <section class="chart-card" aria-labelledby="access-chart-title">
+          <div class="chart-card-heading">
+            <div><h3 id="access-chart-title">Access outcomes</h3><p>Daily request count by outcome</p></div>
+            <div class="chart-legend"><span><i class="legend-allowed"></i>Allowed</span><span><i class="legend-denied"></i>Denied</span></div>
+          </div>
+          <div id="access-chart" class="insight-chart" role="img" aria-label="Mock daily allowed and denied request counts"></div>
+        </section>
+      </div>
+    </section>
+
+    <footer><span>RESEARCH EXPLORER <span class="divider">/</span> MCP POC</span><span>Direct HTTP API client</span></footer>
+  </main>
+</body>
+</html>

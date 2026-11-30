@@ -1,0 +1,180 @@
+name: Publish documentation
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+          cache: pip
+
+      - name: Install documentation dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build documentation
+        run: mkdocs build --strict
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Identify SOD export inputs
+        id: sod-inputs
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${PAGES_URL:?GitHub Pages base URL is required}"
+          test -f "Vault/projects/Knight Frank Research MCP Server/README.md"
+          test -f "Vault/templates/SOD - Solution Overview Document - Template.docx"
+          test -f "Vault/projects/Knight Frank Research MCP Server/architecture/azure-mcp-as-is-infrastructure.svg"
+          test -f "Vault/projects/Knight Frank Research MCP Server/architecture/azure-mcp-infrastructure.svg"
+          echo "pages-url-hash=$(printf '%s' "$PAGES_URL" | sha256sum | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore SOD Word document
+        id: sod-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/sod-cache/sod.docx
+          key: sod-docx-${{ runner.os }}-${{ steps.sod-inputs.outputs.pages-url-hash }}-${{ hashFiles('Vault/projects/Knight Frank Research MCP Server/README.md', 'Vault/projects/Knight Frank Research MCP Server/architecture/azure-mcp-as-is-infrastructure.svg', 'Vault/projects/Knight Frank Research MCP Server/architecture/azure-mcp-infrastructure.svg', 'Vault/templates/SOD - Solution Overview Document - Template.docx', '.github/workflows/deploy-docs.yml') }}
+
+      - name: Install Quarto
+        if: steps.sod-cache.outputs.cache-hit != 'true'
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.8.27"
+
+      - name: Install SVG fallback renderer
+        if: steps.sod-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Generate the SOD Word document
+        if: steps.sod-cache.outputs.cache-hit != 'true'
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${PAGES_URL:?GitHub Pages base URL is required}"
+          temp_dir="$(mktemp -d)"
+          cleanup() {
+            rm -f -- "$temp_dir/sod.qmd" "$temp_dir/sod.docx"
+            if [[ -d "$temp_dir/sod_files/figure-docx" ]]; then
+              rm -f -- "$temp_dir"/sod_files/figure-docx/mermaid-figure-*.png
+              rmdir -- "$temp_dir/sod_files/figure-docx" "$temp_dir/sod_files"
+            fi
+            rmdir -- "$temp_dir"
+          }
+          trap cleanup EXIT
+          project_dir="Vault/projects/Knight Frank Research MCP Server"
+          resource_path="$PWD/$project_dir"
+          template_path="$PWD/Vault/templates/SOD - Solution Overview Document - Template.docx"
+          project_title="$(sed -n '1s/^# //p' "$project_dir/README.md")"
+          : "${project_title:?The SOD must start with a project title}"
+          project_url="${PAGES_URL%/}/projects/Knight%20Frank%20Research%20MCP%20Server"
+          sed \
+            -e '1d' \
+            -e 's/^```mermaid$/```{mermaid}/' \
+            -e "s|(architecture/azure-mcp-as-is.md)|($project_url/architecture/azure-mcp-as-is/)|g" \
+            -e "s|(architecture/azure-mcp-sql-architecture.md)|($project_url/architecture/azure-mcp-sql-architecture/)|g" \
+            -e "s|(architecture/mcp-access-addendum.md)|($project_url/architecture/mcp-access-addendum/)|g" \
+            -e "s|(research/mcp-servers-fastapi-fastmcp.md)|($project_url/research/mcp-servers-fastapi-fastmcp/)|g" \
+            -e "s|(research/oxford-economics.md)|($project_url/research/oxford-economics/)|g" \
+            -e "s|(research/macrobond.md)|($project_url/research/macrobond/)|g" \
+            -e "s|(poc/README.md)|($project_url/poc/)|g" \
+            -e "s|(research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx)|($project_url/research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx)|g" \
+            "$project_dir/README.md" > "$temp_dir/sod.qmd"
+          grep -q '^```{mermaid}$' "$temp_dir/sod.qmd"
+          (
+            cd "$temp_dir"
+            for attempt in 1 2; do
+              if timeout --kill-after=5s 45s quarto render sod.qmd --to docx --output sod.docx \
+                --reference-doc "$template_path" \
+                --metadata "title=Solution Overview Document (SOD)" \
+                --metadata "subtitle=$project_title" \
+                --resource-path "$resource_path" \
+                --shift-heading-level-by=-1; then
+                break
+              else
+                status=$?
+                if [[ "$status" -ne 124 && "$status" -ne 137 ]] || [[ "$attempt" -eq 2 ]]; then
+                  echo "::error::SOD rendering failed with exit code $status on attempt $attempt."
+                  exit "$status"
+                fi
+                echo "::warning::SOD rendering timed out; retrying once."
+                rm -f -- sod.docx
+              fi
+            done
+          )
+          python - "$temp_dir/sod.docx" "$resource_path/architecture/azure-mcp-as-is-infrastructure.svg" "$resource_path/architecture/azure-mcp-infrastructure.svg" <<'PY'
+          import sys
+          import zipfile
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          ns = {
+              "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+              "pic": "http://schemas.openxmlformats.org/drawingml/2006/picture",
+              "asvg": "http://schemas.microsoft.com/office/drawing/2016/SVG/main",
+              "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+          }
+          with zipfile.ZipFile(sys.argv[1]) as doc:
+              relations = {r.attrib["Id"]: r.attrib["Target"] for r in ET.fromstring(doc.read("word/_rels/document.xml.rels"))}
+              pictures = ET.fromstring(doc.read("word/document.xml")).findall(".//pic:pic", ns)
+              for source in map(Path, sys.argv[2:]):
+                  matches = [p for p in pictures if p.find(".//pic:cNvPr", ns).get("descr", "").endswith(source.name)]
+                  if len(matches) != 1:
+                      raise SystemExit(f"Expected one embedded diagram for {source.name}, found {len(matches)}")
+                  svg = matches[0].find(".//asvg:svgBlip", ns)
+                  fallback = matches[0].find(".//a:blip", ns)
+                  svg_id = svg.get(f"{{{ns['r']}}}embed") if svg is not None else None
+                  fallback_id = fallback.get(f"{{{ns['r']}}}embed") if fallback is not None else None
+                  if not svg_id or not fallback_id or doc.read("word/" + relations[svg_id]) != source.read_bytes():
+                      raise SystemExit(f"Missing SVG or fallback for {source.name}")
+                  if not doc.read("word/" + relations[fallback_id]).startswith(b"\x89PNG\r\n\x1a\n"):
+                      raise SystemExit(f"Invalid PNG fallback for {source.name}")
+          PY
+          mkdir -p "$RUNNER_TEMP/sod-cache"
+          cp "$temp_dir/sod.docx" "$RUNNER_TEMP/sod-cache/sod.docx"
+
+      - name: Publish SOD Word document
+        run: cp "$RUNNER_TEMP/sod-cache/sod.docx" "site/projects/Knight Frank Research MCP Server/Knight-Frank-Research-MCP-SOD.docx"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

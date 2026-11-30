@@ -1,0 +1,1238 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Architecture, process, and business documentation for Knight Frank Hub">
+      
+      
+      
+      
+        <link rel="prev" href="../azure-mcp-sql-architecture/">
+      
+      
+        <link rel="next" href="../../poc/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>User access addendum - KF Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/header.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#addendum-making-research-mcp-available-to-users" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="KF Documentation" class="md-header__button md-logo" aria-label="KF Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">KF Documentation</span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              User access addendum
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <a class="md-header__button sod-download" href="../../Knight-Frank-Research-MCP-SOD.docx" download aria-label="Download Solution Overview Document (Word)">
+      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span>
+      <span class="sod-download__full">Download SOD</span>
+      <span class="sod-download__short">SOD</span>
+    </a>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="KF Documentation" class="md-nav__button md-logo" aria-label="KF Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KF Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knight Frank Research MCP Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knight Frank Research MCP Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview and research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview and research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solution Overview Document
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/mcp-servers-fastapi-fastmcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP, FastAPI, and FastMCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/oxford-economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oxford Economics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/macrobond/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Macrobond
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture and design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture and design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../azure-mcp-as-is/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    As-is Azure architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../azure-mcp-sql-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    To-be Azure architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User access addendum
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User access addendum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-and-audiences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options and audiences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-for-every-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites for every route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#business-users-publish-a-research-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business users: publish a Research agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Business users: publish a Research agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#copilot-studio-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copilot Studio route
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foundry-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry alternative
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developers-use-or-register-the-mcp-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developers: use or register the MCP service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Developers: use or register the MCP service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approved-direct-client-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approved direct client connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-365-byo-mcp-registration-optional-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent 365 BYO MCP registration — optional preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-catalogue-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal catalogue page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rollout-and-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollout and acceptance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof of concept
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proof of concept
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../poc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POC status and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-and-audiences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options and audiences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-for-every-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites for every route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#business-users-publish-a-research-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business users: publish a Research agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Business users: publish a Research agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#copilot-studio-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copilot Studio route
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foundry-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry alternative
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developers-use-or-register-the-mcp-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developers: use or register the MCP service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Developers: use or register the MCP service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approved-direct-client-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approved direct client connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-365-byo-mcp-registration-optional-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent 365 BYO MCP registration — optional preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-catalogue-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal catalogue page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rollout-and-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollout and acceptance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="addendum-making-research-mcp-available-to-users">Addendum: making Research MCP available to users</h1>
+<blockquote>
+<p><strong>Internal only — not for distribution or use outside Knight Frank.</strong></p>
+<p><strong>Status: proposed, not implemented or approved.</strong> This addendum supports the goal of making approved Research indices available to internal users through MCP-capable AI environments. Product capabilities below are based on Microsoft documentation reviewed on 26 November 2026; Knight Frank's licences, policies, client support and connectivity have not been verified.</p>
+</blockquote>
+<h2 id="context-and-recommendation">Context and recommendation</h2>
+<p>The existing service exposes an MCP endpoint and two tool bindings, <code>search_available_indices</code> and <code>return_index</code>. A successful authenticated MCP session and a Foundry connection have not been verified. In the 25 November assessment, both HTTP APIs returned data without credentials. See the <a href="../azure-mcp-as-is/">as-is assessment</a> and <a href="../../poc/">POC status</a>.</p>
+<p><strong>Recommended approach:</strong> publish a Research agent in Microsoft 365 Copilot and Teams for approved business users, and provide approved developers with a governed MCP connection. Use a SharePoint catalogue page as the common entry point for instructions and support; it complements rather than replaces the agent or MCP registration. Pilot Microsoft Agent 365 server registration only if its preview constraints and Knight Frank's security requirements are acceptable.</p>
+<p>These are options for decision, not evidence that an agent, catalogue, server registration or access controls already exist.</p>
+<h2 id="options-and-audiences">Options and audiences</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Audience and experience</th>
+<th>What it provides</th>
+<th>Important constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft 365 Copilot / Teams Research agent</td>
+<td>Research and editorial users ask questions in an approved agent.</td>
+<td>An agent calls the Research MCP tools; users do not configure a server URL. The agent can be shared with a pilot group or submitted for the organisation's agent catalogue.</td>
+<td>Agent publishing, user access, the MCP connection and backend authorisation are separate controls. Microsoft 365, Copilot Studio, licensing and tenant policy availability must be confirmed.</td>
+</tr>
+<tr>
+<td>Developer MCP connection</td>
+<td>Approved developers configure a supported MCP client or agent using an approved endpoint and identity flow.</td>
+<td>Direct tool discovery and testing, or integration into a developer-built agent.</td>
+<td>Client version, Streamable HTTP, authentication, extension-key handling and network reachability must be tested. A server URL alone does not grant access.</td>
+</tr>
+<tr>
+<td>Agent 365 BYO MCP registration</td>
+<td>Administrators and developers discover and govern a registered server in supported surfaces.</td>
+<td>Server registration, administrator review and approval, permission consent and supported-client discovery through the Agent 365 tooling gateway.</td>
+<td><strong>Preview, not for production:</strong> Microsoft documents a publicly accessible server endpoint and lists Copilot Studio and VS Code as supported surfaces; Foundry and Microsoft 365 declarative agents are not supported through this preview registration path. Preview registration cannot republish new server versions. Confirm current prerequisites, licence and tenant eligibility before a pilot.</td>
+</tr>
+<tr>
+<td>SharePoint catalogue page</td>
+<td>Business users find the agent; developers find approved onboarding instructions.</td>
+<td>A familiar internal M365 entry point with ownership, access requests and support information.</td>
+<td>A catalogue is a signpost, not an MCP client, registry, authentication mechanism or entitlement.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites-for-every-route">Prerequisites for every route</h2>
+<ol>
+<li>Research and Security agree the eligible internal-user population, approved datasets, service owner, support and access-request process. Define separately which roles may retrieve performance and access reports through MCP and which information each role may see. Dataset approvals remain with Liam Bailey, Adem Certel and other Research / Modelling &amp; Intelligence members as needed.</li>
+<li>Remediate and test authentication and authorisation on <strong>all</strong> HTTP APIs and MCP tools, including the proposed <code>GET /api/getPerformanceMetrics</code>, <code>GET /api/getAccessMetrics</code>, <code>get_performance_metrics</code> and <code>get_access_metrics</code> interfaces, plus direct-backend paths. Use an approved Microsoft Entra identity and delegated user flow where supported; validate tokens and enforce user, dataset and reporting-role entitlements at the service. An agent's managed identity or a shared function key alone does not identify or authorise the end user.</li>
+<li>Agree the ingress and network path for each client. The reported public Function App settings and unauthenticated API results are not approval to expose data. A private endpoint is useful only where the actual agent or client can reach it; test connectivity and DNS.</li>
+<li>Confirm that the MCP extension, selected client and identity mechanism work together, including any extension system-key requirement. Do not put keys, secrets, tokens or personalised connection strings in a catalogue, browser client or repository.</li>
+<li>Verify standard access and diagnostic logging, including privacy, coverage and retention; document that Research teams own data quality and users should direct quality concerns to them. Agree access reviews, incident escalation and recovery. No additional, project-specific audit requirements were requested. Implement and test the controls before user rollout; see the <a href="../azure-mcp-sql-architecture/#security-operating-procedures">to-be security procedures</a> and <a href="../azure-mcp-sql-architecture/#reporting-alerting-and-audit-procedures">reporting procedures</a>.</li>
+<li>Confirm licences, tenant settings, data-loss-prevention policies, data residency and where prompts, responses and logs are processed. Assess cost and support arrangements for each selected Microsoft product.</li>
+</ol>
+<h2 id="business-users-publish-a-research-agent">Business users: publish a Research agent</h2>
+<h3 id="copilot-studio-route">Copilot Studio route</h3>
+<ol>
+<li>An authorised maker creates a Research agent in an approved Copilot Studio environment, enables generative orchestration and reviews its instructions and tool permissions.</li>
+<li>In the agent's <strong>Tools</strong> page, use <strong>Add a tool &gt; New tool &gt; Model Context Protocol</strong> to connect to the approved Research endpoint. Select and configure the approved OAuth 2.0 flow and connection; coordinate any Entra app registration, consent and callback configuration with the identity owners. Confirm actual support for the required user identity and any additional function-extension key before selecting this route.</li>
+<li>Add and test the permitted catalogue and index tools. Verify approved and denied users and datasets, source / freshness metadata where available, and failure messages through the actual connection. Direct suspected data-quality issues to the Research team. Microsoft documents Streamable transport support; an HTTP URL by itself does not prove that this deployed server is compatible.</li>
+<li>Publish for the maker and test a small approved pilot. Enable the Microsoft 365 and Teams channels, share the agent with the pilot group and provide the installation link. Where appropriate, submit it for administrator approval in the organisation's Teams / Microsoft 365 agent catalogue.</li>
+<li>Administrators control the permitted discovery and installation audience; the agent and service must independently enforce access. Confirm the selected sharing model, app policies and user sign-in behaviour before wider release. Give business users the agent link and example questions, not raw server credentials.</li>
+</ol>
+<p>Microsoft documents an onboarding wizard and a Power Apps custom connector as alternatives for connecting an existing server. A connector or agent publication does not itself establish backend user-level authorisation. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent">Copilot Studio MCP onboarding</a>; <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams">publish to Teams and Microsoft Copilot</a>.</p>
+<h3 id="foundry-alternative">Foundry alternative</h3>
+<p>If Knight Frank chooses a Foundry-hosted agent, configure and test its MCP tool connection and downstream identity, then use an approved Foundry publishing route for Microsoft 365 Copilot and Teams. The existing Foundry project has <strong>not</strong> been shown to contain such an agent or connection. Confirm the selected Foundry network topology and publishing prerequisites: Microsoft documents additional requirements for private-network publishing. Catalogue visibility, agent invocation rights and Research MCP permissions remain separate. <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol">Foundry MCP tools</a>; <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot">Foundry publishing</a>.</p>
+<h2 id="developers-use-or-register-the-mcp-service">Developers: use or register the MCP service</h2>
+<h3 id="approved-direct-client-connection">Approved direct client connection</h3>
+<ol>
+<li>Obtain access through the agreed Research / service-owner approval process and use an approved Microsoft development environment and MCP client.</li>
+<li>Follow the catalogue's client-specific onboarding instructions for the approved endpoint, transport and sign-in. Do not assume a generic configuration or a static key will work: test the chosen client's OAuth support, network path and any Azure Functions MCP extension key requirement.</li>
+<li>Initialise an MCP session, discover <code>search_available_indices</code> and <code>return_index</code>, and call each with approved test data. Record client product and version, protocol / transport behaviour, identity, test date and results. Confirm access denial after revocation and for an unapproved user or dataset.</li>
+<li>For agent development, configure a separate approved connection in the chosen environment, then test the agent's actual delegated identity or service identity and data permissions. Registering a connection is not the same as publishing an agent.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers">Microsoft's Visual Studio MCP guidance</a> describes adding a remote MCP server. Use only a client and authentication configuration verified by Knight Frank; no specific client or version is currently approved.</p>
+<h3 id="agent-365-byo-mcp-registration-optional-preview">Agent 365 BYO MCP registration — optional preview</h3>
+<ol>
+<li>Confirm with the Microsoft 365 administrator that Agent 365 preview is enabled, licensed and acceptable for a non-production pilot. Microsoft's documented BYO flow requires a publicly accessible endpoint; do not make a private service public merely to satisfy registration. Security must approve any public ingress and independently enforced authentication and authorisation.</li>
+<li>An authorised developer registers the existing server using the Agent 365 CLI, supplying the approved endpoint, publisher, description, authentication type and reviewed tool definitions. Confirm the chosen Entra OAuth scopes and consent with identity owners; do not use <code>NoAuth</code> or rely on an API key alone for internal-user authorisation.</li>
+<li>An authorised administrator reviews the server request in the Microsoft 365 admin centre and separately grants required Entra consent. Test discovery and actual calls from each approved, supported client after approval.</li>
+<li>Maintain the server owner, tool inventory, supported clients and operational status in the catalogue. Registration approves the server for the governed path; it does not publish an agent or secure a direct route around the gateway. Microsoft states that new remote-server versions cannot be republished during the preview, so agree a change and withdrawal process before testing.</li>
+</ol>
+<p>Microsoft's <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-byo-mcp-server">BYO MCP server guidance</a> describes supported surfaces and current preview limitations. <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers#review-and-approve-mcp-requests">MCP request review</a> is separate from plugin and agent availability.</p>
+<h2 id="internal-catalogue-page">Internal catalogue page</h2>
+<p>Create a restricted SharePoint page or use an existing approved M365 service catalogue. Assign an owner and review date. The page should include:</p>
+<ul>
+<li>Purpose, approved audiences, data scope, current service status and a clear <strong>internal only</strong> label.</li>
+<li>For business users: a link to the approved Research agent, eligibility, example questions and how to request access or report an issue.</li>
+<li>For developers: approved environment and endpoint identifier, supported client / version and transport, identity prerequisites, onboarding and test instructions, and links to the tool descriptions. Publish the endpoint only after Security approves the intended audience; never publish credentials.</li>
+<li>Service and data owners, support / escalation route, change notices, last reviewed date and links to this addendum and the <a href="../../poc/">POC status</a>.</li>
+</ul>
+<p>The catalogue page must not become the access-control boundary. A user who can see or install an agent is not necessarily authorised to invoke the Research service or access every dataset.</p>
+<h2 id="rollout-and-acceptance">Rollout and acceptance</h2>
+<ol>
+<li><strong>Agree:</strong> select the business-agent route, developer access route and catalogue owner; confirm licensing, policies, identity, ingress and the Research data approval process.</li>
+<li><strong>Secure and integrate:</strong> remediate and test both APIs and MCP tools in non-production. Connect an agent and at least one approved developer client using the agreed identity and network paths.</li>
+<li><strong>Pilot:</strong> use a small approved Research group. Demonstrate catalogue discovery, sign-in, MCP initialisation and tool calls, approved data pass-through, source / freshness information where available, and useful failure messages.</li>
+<li><strong>Assure:</strong> test unauthorised users and datasets, expired or invalid credentials, direct-backend bypass, access removal and service failure. Confirm that data-quality concerns are directed to the Research team. Check audit events and alert delivery without exposing secrets or data payloads.</li>
+<li><strong>Approve and release:</strong> record evidence and residual risks with Research, Security, identity, M365 and service owners. Approve agent distribution, support, incident and rollback arrangements separately from any server registration.</li>
+</ol>
+<h2 id="open-decisions">Open decisions</h2>
+<ul>
+<li>Which Microsoft 365 Copilot, Copilot Studio, Foundry and Agent 365 capabilities and licences are available and approved for Knight Frank?</li>
+<li>Which client products and versions, Entra flows, network routes and MCP extension-key arrangements work end to end?</li>
+<li>Who owns the agent, server, SharePoint catalogue, approvals, support, audit and service operations? Which Research contact or process should receive user-reported data-quality issues?</li>
+<li>Is Agent 365 preview acceptable for a pilot, and can its public-endpoint requirement be met without weakening the approved security design?</li>
+<li>Which agent distribution and sharing settings give the intended pilot audience access without broadening access to Research data?</li>
+<li>Which roles may retrieve performance and access information through MCP, and what measures, detail level, data sources and privacy limits are approved?</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/mermaid-init.js"></script>
+      
+    
+  </body>
+</html>

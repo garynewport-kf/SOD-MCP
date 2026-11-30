@@ -1,0 +1,3084 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Architecture, process, and business documentation for Knight Frank Hub">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="research/mcp-servers-fastapi-fastmcp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Solution Overview Document - KF Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/header.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#knight-frank-research-mcp-server" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KF Documentation" class="md-header__button md-logo" aria-label="KF Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">KF Documentation</span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Solution Overview Document
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <a class="md-header__button sod-download" href="Knight-Frank-Research-MCP-SOD.docx" download aria-label="Download Solution Overview Document (Word)">
+      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span>
+      <span class="sod-download__full">Download SOD</span>
+      <span class="sod-download__short">SOD</span>
+    </a>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KF Documentation" class="md-nav__button md-logo" aria-label="KF Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KF Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knight Frank Research MCP Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Knight Frank Research MCP Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview and research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview and research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solution Overview Document
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solution Overview Document
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version History
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Executive Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-highlights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Highlights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#business-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Context
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Business Context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#business-goals-and-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Goals and Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objectives-and-solution-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives and solution traceability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Stakeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kpis-success-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KPIs / Success Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Scope
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solution Scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In-Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out-of-Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solution Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#as-is-observed-and-reported-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        As-is: observed and reported solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#to-be-proposed-target-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To-be: proposed target solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#technology-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentication-and-authorization-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication and authorization assessment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentication and authorization assessment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposed-remediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposed remediation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-and-open-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification and open decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alignment-with-enterprise-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alignment with Enterprise Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alignment with Enterprise Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principles-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles Compliance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target-state-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target State Alignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies-and-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies and Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-functional-and-non-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Functional and Non-Functional Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Functional and Non-Functional Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functional Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#non-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-Functional Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#industry-practice-service-objectives-and-acceptance-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Industry-practice service objectives and acceptance measures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-and-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk and Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Risk and Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-options-and-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Options and Trade-offs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solution Options and Trade-offs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explored-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explored Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-roadmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Roadmap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implementation Roadmap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-and-benefits-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost and Benefits Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cost and Benefits Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estimated-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estimated Costs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estimated Costs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#as-is-actual-resource-group-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        As-is: actual resource-group costs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#to-be-illustrative-production-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To-be: illustrative production scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected Benefits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-and-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance and Approval
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance and Approval">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approvals-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approvals Required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#governance-oversight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance Oversight
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Support">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#internal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#third-parties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Third parties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="research/mcp-servers-fastapi-fastmcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP, FastAPI, and FastMCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="research/oxford-economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oxford Economics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="research/macrobond/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Macrobond
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture and design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture and design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/azure-mcp-as-is/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    As-is Azure architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/azure-mcp-sql-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    To-be Azure architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/mcp-access-addendum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User access addendum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof of concept
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proof of concept
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="poc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POC status and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version History
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Executive Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-highlights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Highlights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#business-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Context
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Business Context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#business-goals-and-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Goals and Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objectives-and-solution-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives and solution traceability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Stakeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kpis-success-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KPIs / Success Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Scope
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solution Scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In-Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out-of-Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solution Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#as-is-observed-and-reported-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        As-is: observed and reported solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#to-be-proposed-target-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To-be: proposed target solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#technology-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentication-and-authorization-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication and authorization assessment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentication and authorization assessment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposed-remediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposed remediation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-and-open-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification and open decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alignment-with-enterprise-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alignment with Enterprise Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alignment with Enterprise Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principles-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles Compliance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target-state-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target State Alignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies-and-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies and Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-functional-and-non-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Functional and Non-Functional Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Functional and Non-Functional Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functional Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#non-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-Functional Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#industry-practice-service-objectives-and-acceptance-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Industry-practice service objectives and acceptance measures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-and-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk and Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Risk and Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-options-and-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Options and Trade-offs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solution Options and Trade-offs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explored-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explored Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-roadmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Roadmap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implementation Roadmap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-and-benefits-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost and Benefits Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cost and Benefits Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estimated-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estimated Costs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estimated Costs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#as-is-actual-resource-group-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        As-is: actual resource-group costs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#to-be-illustrative-production-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To-be: illustrative production scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected Benefits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-and-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance and Approval
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Governance and Approval">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approvals-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approvals Required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#governance-oversight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance Oversight
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Support">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#internal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#third-parties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Third parties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="knight-frank-research-mcp-server">Knight Frank Research MCP Server</h1>
+<blockquote>
+<p><strong>Internal only — not for distribution or use outside Knight Frank.</strong></p>
+</blockquote>
+<p><a href="Knight-Frank-Research-MCP-SOD.docx" download>Download the Solution Overview Document (Word)</a></p>
+<h2 id="project-documentation">Project documentation</h2>
+<ul>
+<li><strong>Overview:</strong> this solution overview records the project context and known facts.</li>
+<li><strong>Research:</strong> <a href="research/mcp-servers-fastapi-fastmcp/">MCP technical background</a>, <a href="research/oxford-economics/">Oxford Economics</a>, and <a href="research/macrobond/">Macrobond</a>. Supplier notes are background, not dependencies of the Research MCP.</li>
+<li><strong>Architecture / design:</strong> <a href="architecture/azure-mcp-as-is/">as-is Azure assessment</a> and <a href="architecture/azure-mcp-sql-architecture/">to-be Azure architecture</a>, including C4, ArchiMate-style, Azure infrastructure, security and reporting views.</li>
+<li><strong>Access addendum:</strong> <a href="architecture/mcp-access-addendum/">developer and business-user access through Microsoft 365 and Azure</a>.</li>
+<li><strong>POC:</strong> <a href="poc/">proof-of-concept status and validation</a>.</li>
+</ul>
+<p>The <a href="research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx">consolidated Word document</a> is a historical snapshot and predates James Pryor's clarifications. Use the current pages for the latest scope and status.</p>
+<table>
+<thead>
+<tr>
+<th>Document field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Gary Newport</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>2026-11-25</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.4</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Proof of concept; inspected Function App running; project approval not confirmed</td>
+</tr>
+<tr>
+<td>Domain Architect</td>
+<td>Gary Newport</td>
+</tr>
+</tbody>
+</table>
+<h2 id="version-history">Version History</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Comments</th>
+<th>Author</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>Initial solution overview drafted from the supplied project brief</td>
+<td>Gary Newport</td>
+<td>Draft</td>
+<td>2026-11-23</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Updated with clarifications from James Pryor, Senior Analyst, Innovation Analytics</td>
+<td>Gary Newport</td>
+<td>Draft</td>
+<td>2026-11-25</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>Distinguished business objectives, observed as-is, proposed to-be and transition</td>
+<td>Not recorded</td>
+<td>Draft</td>
+<td>2026-11-25</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>Added as-is cost snapshot and illustrative to-be cost scenario</td>
+<td>Not recorded</td>
+<td>Draft</td>
+<td>2026-11-25</td>
+</tr>
+</tbody>
+</table>
+<h2 id="executive-summary">Executive Summary</h2>
+<h3 id="purpose">Purpose</h3>
+<p>Make Knight Frank Research data available to internal users through the AI environment of their choice, using a controlled Model Context Protocol (MCP) server rather than direct uploads.</p>
+<h3 id="context">Context</h3>
+<p>Innovation Analytics, part of the Modelling &amp; Intelligence Department, developed the Knight Frank Research MCP Server as a proof of concept. Liam Bailey, Global Head of Research, and the wider editorial team want to access Knight Frank Research data from their AI environments for work such as market commentary and newsletters. The intended scope is Knight Frank-generated datasets only; third-party MCP servers or data providers are outside this solution's remit.</p>
+<p><strong>As-is:</strong> the inspected Azure Function App is running and exposes HTTP routes and MCP tool bindings. The tested HTTP routes returned data without credentials, so internal-only access has not been demonstrated. Data lineage, authenticated MCP use, audit and operating controls remain incompletely assessed.</p>
+<p><strong>To-be:</strong> a proposed controlled service would authenticate and authorize approved users and clients, serve only approved and current data, provide agreed audit, reporting and recovery procedures, and allow designated roles to retrieve approved performance and access information through proposed HTTP routes and corresponding MCP tools. The proposed routes are <code>GET /api/getPerformanceMetrics</code> and <code>GET /api/getAccessMetrics</code>; neither is deployed. Reporting roles and content remain undefined. Read-only SQL access is an optional extension requiring a separate source and approval decision. The target design is not implemented or approved.</p>
+<h3 id="key-highlights">Key Highlights</h3>
+<ul>
+<li>The server uses MCP to expose Knight Frank Research data to AI applications.</li>
+<li>The stated dataset scope comprises Prime Central London (PCL), Prime Outer London (POL), and Prime Country House indices.</li>
+<li>The user reports 250 indices as of 26 November 2026; the catalogue size can change. The original brief stated 255 indices, aggregated by office, region, and price band.</li>
+<li>The stated technology includes Microsoft Azure, Python, FastAPI, and FastMCP.</li>
+<li>Access is intended for internal users, with dataset approval by Research and Modelling &amp; Intelligence stakeholders.</li>
+<li>Stakeholders report daily migration of Parquet data from Azure Databricks to Azure Blob Storage; the deployed path has not been independently traced.</li>
+</ul>
+<h2 id="business-context">Business Context</h2>
+<h3 id="business-goals-and-objectives">Business Goals and Objectives</h3>
+<ol>
+<li>Make approved Knight Frank Research indices available to internal users through MCP-capable AI environments.</li>
+<li>Keep access limited to approved, current Research data under Knight Frank's control.</li>
+<li>Support Research and editorial work such as market commentary and newsletters.</li>
+</ol>
+<p>Third-party data and supplier services are not a goal or dependency of this server. POC usage counts and benchmark-question scores are not service acceptance measures; this document uses industry-practice service indicators, with project-specific target values left for approval.</p>
+<h3 id="objectives-and-solution-traceability">Objectives and solution traceability</h3>
+<table>
+<thead>
+<tr>
+<th>Business objective</th>
+<th>As-is evidence and gap</th>
+<th>To-be response and proposed evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal access through MCP</td>
+<td>HTTP routes and MCP tool bindings exist; no named AI client or authenticated MCP session has been verified.</td>
+<td>Test discovery and calls from each approved client for authorized users; agree compatibility and acceptance criteria.</td>
+</tr>
+<tr>
+<td>Approved Research data</td>
+<td>Stakeholders describe dataset approval and a daily upstream refresh; the data path and internal-only enforcement are not verified. Both tested HTTP routes returned data without credentials. Research teams own data quality; the app surfaces published data without assessing it.</td>
+<td>Enforce user and dataset authorization, trace approved sources, and surface source / freshness information where available. Direct data-quality concerns to the Research team; test denied access and service failures.</td>
+</tr>
+<tr>
+<td>Research and editorial support</td>
+<td>Commentary and newsletters are intended uses; POC adoption counts and benchmark-question scores are not service acceptance measures.</td>
+<td>Assess service operation against agreed availability, latency, request-success, error and capacity objectives rather than POC usage measures.</td>
+</tr>
+<tr>
+<td>Role-authorized service visibility</td>
+<td>Performance and access information are not currently exposed through verified MCP reporting tools; eligible roles and report scope are not defined.</td>
+<td>Add a role-restricted MCP reporting capability after approving roles, measures, data sources, detail level and privacy boundaries; verify permitted and denied role access.</td>
+</tr>
+</tbody>
+</table>
+<p>These are proposed validation approaches, not agreed targets or proof that the business objectives are met.</p>
+<h3 id="key-stakeholders">Key Stakeholders</h3>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Role stated or implied by the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liam Bailey, Global Head of Research</td>
+<td>Wants access to Knight Frank Research data in an AI environment</td>
+</tr>
+<tr>
+<td>Wider editorial team</td>
+<td>Intended users; use data for research and editorial work</td>
+</tr>
+<tr>
+<td>James Pryor, Senior Analyst, Innovation Analytics; Toby Merritt; Modelling &amp; Intelligence Department</td>
+<td>Identified as responsible for ongoing support and development; a single accountable owner is not confirmed</td>
+</tr>
+<tr>
+<td>Liam Bailey, Global Head of Research; Adem Certel, Head Data Curator; other Research / Modelling &amp; Intelligence members as needed</td>
+<td>Approve which datasets are accessible within the server</td>
+</tr>
+<tr>
+<td>Adem Certel, Head Data Curator</td>
+<td>Confirmed no additional, project-specific audit requirements beyond normal access monitoring and diagnostic logging; implementation remains unverified</td>
+</tr>
+<tr>
+<td>Knight Frank Research team</td>
+<td>Publishes the indices in formats including quarterly and annual market updates; owns data quality and receives reports of data-quality issues</td>
+</tr>
+<tr>
+<td>Project lead and Research team management</td>
+<td>Approve delivery timeframe and costs after To-Be design sign-off; named individuals are not identified</td>
+</tr>
+</tbody>
+</table>
+<p>The proposed To-Be design must be signed off before delivery planning; the standard project delivery structure should then be used. The project lead and Research team management approve delivery timeframe and costs. The named project lead, current sign-off status, primary accountable individual and delivery estimates are not confirmed. Dataset approval roles and support responsibilities are described above.</p>
+<h3 id="business-capabilities">Business Capabilities</h3>
+<p>The source supports the following high-level capabilities; detailed workflows are not documented:</p>
+<ul>
+<li>Discover and access approved Research data from an AI environment through MCP.</li>
+<li>Make Research indices available to internal users for analysis and content preparation.</li>
+<li>Control which datasets the server exposes.</li>
+<li>Let users in designated roles retrieve approved service performance and access information through MCP; the roles and report content remain to be defined.</li>
+</ul>
+<h3 id="kpis-success-metrics">KPIs / Success Metrics</h3>
+<p>No KPIs, targets, or measurement approach are specified.</p>
+<h2 id="solution-scope">Solution Scope</h2>
+<h3 id="in-scope">In-Scope</h3>
+<ul>
+<li>Provide internal access to Knight Frank Research data through an MCP server.</li>
+<li>Make the specified PCL, POL, and Prime Country House indices available.</li>
+<li>Host the server in an Azure Function App and store the Parquet datasets in Azure Blob Storage.</li>
+<li>Expose catalogue and index APIs and the stated MCP tools, <code>Get metadata</code> and <code>Get index</code>. The supplied HTTP URLs use <code>getAvailableIndices</code> and <code>getIndex</code>; the earlier catalogue route name was <code>getMetadata</code>.</li>
+<li>Serve only internal users and datasets approved by the designated Research / Modelling &amp; Intelligence stakeholders.</li>
+<li>Provide role-authorized retrieval of approved performance and access information through <code>GET /api/getPerformanceMetrics</code>, <code>GET /api/getAccessMetrics</code> and corresponding MCP tools. Specific roles, metrics, source data, detail level, retention and privacy controls remain open.</li>
+<li>Refresh the Blob data daily through Azure / Databricks-hosted jobs.</li>
+<li>Assess a separately approved read-only SQL extension as a <strong>to-be option</strong>, not a confirmed current data source or committed delivery.</li>
+</ul>
+<p>Application-level authentication and authorization and detailed access-control behavior remain to be confirmed. Research teams own data quality; the app surfaces published data without data-quality checks, and issues should be directed to the Research team. See the <a href="#authentication-and-authorization-assessment">security assessment</a> for observed platform settings and proposed remediation.</p>
+<h3 id="out-of-scope">Out-of-Scope</h3>
+<ul>
+<li>Third-party datasets, third-party supplier services, and their licensing or supplier assessments are outside the Knight Frank Research MCP's scope.</li>
+<li>Use of other MCP servers alongside this server is outside this solution's remit.</li>
+<li>External users are not permitted.</li>
+</ul>
+<p>Specific AI client products and transports remain open decisions, not scope exclusions.</p>
+<h2 id="solution-architecture">Solution Architecture</h2>
+<h3 id="as-is-observed-and-reported-solution">As-is: observed and reported solution</h3>
+<p>On 2026-11-25, the supplied <code>piri-ranking-api</code> Function App was running in Azure, with two HTTP routes and two MCP tool triggers. Anonymous HTTP requests returned data; an anonymous MCP initialization request returned HTTP 401. The Function App is associated with a Flex Consumption plan and a Blob deployment-package container. The Research data account, refresh job, user-level authorization and Foundry connection have not been independently traced.</p>
+<p>The diagram distinguishes observed connections from stakeholder-reported or supplied connections. The <a href="architecture/azure-mcp-as-is/">as-is assessment</a> contains the resource inventory, security and audit gaps, and a point-in-time resource-group cost snapshot.</p>
+<pre class="mermaid"><code>flowchart LR
+    U["HTTP caller: inspection environment"] --&gt;|HTTP APIs over HTTPS| S["Azure Function App&lt;br/&gt;piri-ranking-api"]
+    AI["MCP client&lt;br/&gt;compatibility unverified"] -.-&gt;|supplied MCP endpoint| S
+    S --&gt;|configured deployment package| PKG["Blob package container"]
+    JOB["Azure / Databricks jobs&lt;br/&gt;stakeholder-reported"] -.-&gt;|reported daily migration| DATA["Blob Parquet data&lt;br/&gt;account unverified"]
+    S -.-&gt;|reported data access&lt;br/&gt;path unverified| DATA</code></pre>
+<p>Solid arrows are observed; dotted arrows are supplied or reported and not verified end to end.</p>
+<p><img alt="As-is Azure infrastructure showing observed and reported connections" src="architecture/azure-mcp-as-is-infrastructure.svg" /></p>
+<p>The Azure infrastructure view shows unconnected resources for context, not as confirmed Research MCP dependencies.</p>
+<h3 id="to-be-proposed-target-solution">To-be: proposed target solution</h3>
+<p>The target is a controlled internal Research service: approved AI clients connect through an agreed network path; identity and authorization are enforced for both MCP tools and HTTP APIs; approved data sources are accessed with least privilege; and security, audit, operational reporting and recovery are defined. Designated roles would also retrieve approved performance and access information through MCP, subject to separately defined role assignments, report scope and privacy controls. The design retains the stakeholder-reported Blob pipeline and proposes SQL only if its source, ownership and use are approved. Neither private ingress, SQL integration, role-gated reporting nor the proposed controls should be assumed to exist today.</p>
+<pre class="mermaid"><code>flowchart LR
+    USER["Internal Research / editorial user"] --&gt; CLIENT["Approved AI client"]
+    CLIENT --&gt;|proposed identity flow| ID["Microsoft Entra ID"]
+    CLIENT --&gt;|proposed MCP or HTTP / HTTPS| IN["Approved ingress&lt;br/&gt;private or controlled public"]
+    IN --&gt; APP["Research MCP and HTTP APIs&lt;br/&gt;authorization and source routing"]
+    APP --&gt;|approved read| BLOB["Blob / Parquet data"]
+    APP -.-&gt;|optional approved read| SQL["SQL source&lt;br/&gt;not yet selected"]
+    APP -.-&gt;|audit and operational events| MON["Approved monitoring and audit"]
+    JOB["Daily data job"] --&gt;|published data| BLOB</code></pre>
+<p>All components and connections in this target diagram are design proposals, not evidence of deployment. See the <a href="architecture/azure-mcp-sql-architecture/">to-be architecture</a> for C4, ArchiMate-style and Azure infrastructure views, security procedures, reporting and acceptance scenarios.</p>
+<p><img alt="Proposed Azure infrastructure showing service icons and connections" src="architecture/azure-mcp-infrastructure.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Target capability</th>
+<th>Proposed design and operating procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and access</td>
+<td>Authenticate approved users and service identities; authorize both routes and MCP tools against approved roles and datasets, including direct-backend paths.</td>
+</tr>
+<tr>
+<td>Data and freshness</td>
+<td>Surface approved Research data as published and include source / freshness metadata where available. Research teams own data quality; direct concerns to them. Add read-only SQL only after an explicit source and scope decision.</td>
+</tr>
+<tr>
+<td>Role-authorized reporting</td>
+<td>Provide approved service performance and access information through MCP only to designated roles. Define role mapping, report fields, data sources, detail level and privacy boundaries before implementation.</td>
+</tr>
+<tr>
+<td>Audit and reporting</td>
+<td>Use standard access and diagnostic logging to monitor access and diagnose issues without logging credentials or data payloads; verify coverage and test security and service-availability alerts. No additional, project-specific audit requirements were requested.</td>
+</tr>
+<tr>
+<td>Operations and recovery</td>
+<td>Agree ownership, incident escalation, retention, recovery objectives and restore testing before release. After To-Be design sign-off, use the standard project delivery structure; the project lead and Research team management approve timeframe and costs. Validate each selected client and network path.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-components">Key Components</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>As-is / target distinction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI environment</td>
+<td>Specific clients and successful MCP sessions are unverified; the target requires approved, tested clients.</td>
+</tr>
+<tr>
+<td>MCP server</td>
+<td>Deployed bindings are <code>search_available_indices</code> and <code>return_index</code>; earlier stakeholder descriptions used <code>Get metadata</code> and <code>Get index</code>.</td>
+</tr>
+<tr>
+<td>HTTP API</td>
+<td>The supplied <code>getAvailableIndices</code> URL returns catalogue records; <code>getIndex</code> takes a <code>series</code> code and returns index values. An earlier description named the catalogue route <code>getMetadata</code> and mentioned optional dates; confirm the relationship and supported parameters.</td>
+</tr>
+<tr>
+<td>Reporting API (to-be)</td>
+<td>Propose <code>GET /api/getPerformanceMetrics</code> and <code>GET /api/getAccessMetrics</code>, with corresponding MCP tools <code>get_performance_metrics</code> and <code>get_access_metrics</code>. These role-authorized routes and tools are not deployed; response fields, data sources and permitted detail remain to be agreed.</td>
+</tr>
+<tr>
+<td>Server application</td>
+<td>A Python Azure Function App was observed; FastAPI and FastMCP are stated in the brief, not verified from source.</td>
+</tr>
+<tr>
+<td>Data storage and refresh</td>
+<td>Daily Azure Databricks-to-Blob Parquet migration is stakeholder-reported; the actual Research data account and end-to-end job are unverified.</td>
+</tr>
+<tr>
+<td>SQL source</td>
+<td>A SQL database exists in the resource group, but its relationship to the Research service is unverified. SQL access is a proposed extension, not an as-is dependency.</td>
+</tr>
+<tr>
+<td>Identity and audit</td>
+<td>Existing user-level enforcement and audit are unverified; the target proposes identity, authorization, audit, operational reporting and role-gated retrieval of performance / access information.</td>
+</tr>
+<tr>
+<td>Dataset approval</td>
+<td>Liam Bailey, Adem Certel, and other Research / Modelling &amp; Intelligence members as needed approve accessible datasets</td>
+</tr>
+</tbody>
+</table>
+<h3 id="business-architecture">Business Architecture</h3>
+<p>Internal Research and editorial users are intended to use Research data within their AI environment. The intended examples are market commentary and newsletters. The source does not describe a detailed business process, support workflow, or approval flow for adding datasets.</p>
+<h3 id="application-architecture">Application Architecture</h3>
+<p>The source describes Python, FastAPI and FastMCP; inspection verified Python Azure Functions and the bindings, not the application source or frameworks. The HTTP routes are <code>getAvailableIndices</code> and <code>getIndex</code>; the MCP tool bindings are <code>search_available_indices</code> and <code>return_index</code>. The index tool declares a required <code>series</code> and optional dates. Confirm the relationship with the earlier names, HTTP date parameters, application authorization, errors and supported clients.</p>
+<h3 id="data-architecture">Data Architecture</h3>
+<p>The stated datasets are:</p>
+<ul>
+<li>Prime Central London (PCL) indices</li>
+<li>Prime Outer London (POL) indices</li>
+<li>Prime Country House indices</li>
+</ul>
+<p>The initial brief states that the indices are aggregated by office, region, and price band, and listed 255 indices. The user reports 250 indices as of 26 November 2026; the number can change over time and is not a fixed requirement. Stakeholders report that daily Azure / Databricks-hosted jobs migrate Parquet data from Azure Databricks to Azure Blob Storage, alongside an existing migration to Macrobond. The deployed Research data path has not been traced. Macrobond is not a data source or service delivered by this MCP server. Research teams own data quality; the app surfaces published data without assessing it. Representation of versions / publication dates is not specified. The indices are public-facing and appear in regular editorial outputs, according to the clarification.</p>
+<h3 id="technology-architecture">Technology Architecture</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Technology or detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interoperability standard</td>
+<td>Model Context Protocol (MCP), described in the source as an open standard for connecting AI applications to external systems</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Observed Azure Function App and Blob deployment-package account; Research data account unverified</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Python observed; FastAPI and FastMCP stated in the brief but not verified</td>
+</tr>
+<tr>
+<td>Data pipeline</td>
+<td>Daily Azure Databricks-to-Blob Parquet migration reported by stakeholders; actual path unverified</td>
+</tr>
+<tr>
+<td>AI clients</td>
+<td>Internal users' MCP-capable AI environments; supported clients and transports are not listed</td>
+</tr>
+</tbody>
+</table>
+<p>Resource topology, identity enforcement, secrets management, monitoring, recovery, and deployment pipeline details remain incompletely assessed. Selected access settings are recorded in the <a href="#authentication-and-authorization-assessment">security assessment</a>.</p>
+<h3 id="authentication-and-authorization-assessment">Authentication and authorization assessment</h3>
+<p><strong>Status: observed gaps and proposed controls, not an approved or implemented design.</strong> On 2026-11-25, read-only Azure configuration checks and requests without credentials to the supplied Function App showed:</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Observation</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network and platform</td>
+<td>The app was running, HTTPS-only, and public network access was enabled. App Service authentication was disabled.</td>
+<td>HTTPS protects the connection, but these settings do not establish an internal-user identity or authorization boundary. Other network controls were not fully assessed.</td>
+</tr>
+<tr>
+<td>HTTP triggers</td>
+<td>Both <code>getAvailableIndices</code> and <code>getIndex</code> were configured with <code>ANONYMOUS</code> trigger authorization. Requests without credentials to both routes returned HTTP 200.</td>
+<td>The tested routes returned data without user credentials from the inspection environment; the intended internal-only restriction was not demonstrated for those requests.</td>
+</tr>
+<tr>
+<td>MCP endpoint</td>
+<td>An initialization request without credentials returned HTTP 401.</td>
+<td>The endpoint rejected that request, but the test does not identify the complete mechanism or demonstrate user-level or dataset-level authorization.</td>
+</tr>
+<tr>
+<td>Application and client configuration</td>
+<td>Deployed source and Foundry agent definitions were not accessible to the inspection identity. No authenticated MCP session or named AI client was verified.</td>
+<td>Application-level checks, the use of the MCP by Foundry, and actual client compatibility remain unknown; do not assume they are absent or present.</td>
+</tr>
+</tbody>
+</table>
+<p>Azure Functions MCP documentation describes a system-key mechanism for the extension. Whether this deployment accepts that mechanism was not tested. A shared key alone does not establish an individual user's identity or entitlements, and a key must never be embedded in a browser client or committed to source control. Rotate the key previously shared in the project conversation through the service owner's approved process.</p>
+<h4 id="proposed-remediation">Proposed remediation</h4>
+<p>These recommendations draw on the <a href="https://www.rfc-editor.org/rfc/rfc9700">OAuth 2.0 Security Best Current Practice</a> and the <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP Application Security Verification Standard</a>. They are not a formal compliance assessment.</p>
+<ol>
+<li><strong>Establish the trust boundary.</strong> Agree the approved AI clients, where they run, the internal-user definition, and whether access is direct or through an approved gateway. Restrict network access where feasible and prevent direct Function App access from bypassing gateway policy; networking is supplementary to identity controls.</li>
+<li><strong>Authenticate requests.</strong> Assess Microsoft Entra ID with App Service Authentication or an approved gateway and application enforcement. Configure the API's tenant and audience, require valid tokens on both HTTP routes and the MCP endpoint, and validate signature, issuer, audience, expiry, and applicable token type. Determine how the Azure Functions MCP extension's own key requirement interacts with the chosen design; do not assume enabling Entra removes that requirement.</li>
+<li><strong>Authorize users and services.</strong> Require approved application roles or group membership and appropriate delegated scopes, and enforce access consistently for each route, tool, and approved dataset. Handle group overage and membership changes safely. Grant service identities explicit, least-privilege application permissions; a service identity alone must not be treated as proof of the end user's identity.</li>
+<li><strong>Integrate clients securely.</strong> Verify that each selected MCP client supports the required Streamable HTTP and token flow, including any extension-key handling. Use authorization code with PKCE for interactive public clients where appropriate; assess delegated or on-behalf-of flows for AI hosts separately. Do not put shared keys or client secrets in browser code. Use managed identity or other approved secretless credentials for service-to-service access where supported.</li>
+<li><strong>Protect and monitor operations.</strong> Restrict data-store permissions to the server's required access, manage unavoidable secrets through an approved secret store and rotation process, and use standard access and diagnostic logging without logging tokens, keys, prompts, or returned datasets by default. No additional, project-specific audit requirements were requested; verify the logging implementation, including its coverage, retention and ownership.</li>
+</ol>
+<h4 id="verification-and-open-decisions">Verification and open decisions</h4>
+<p>Before approving access, test both HTTP routes and MCP initialization, discovery, and tool calls through every permitted ingress. Verify that missing, expired, wrong-audience, wrong-tenant, and unapproved-user credentials are rejected; approved internal users can access only approved datasets; and removed access is no longer effective. Test each approved client, service identity, and any gateway-bypass path. Record results with the Security and Research owners. Until these tests and the application-level review are complete, internal-only enforcement and supported client versions remain unconfirmed.</p>
+<h2 id="alignment-with-enterprise-architecture">Alignment with Enterprise Architecture</h2>
+<h3 id="principles-compliance">Principles Compliance</h3>
+<p>The stated control objective to make selected datasets available without exposing confidential, restricted, or out-of-date information is consistent with controlled data access. The source does not map the design to formal Knight Frank architecture principles or describe how compliance is verified.</p>
+<h3 id="target-state-alignment">Target State Alignment</h3>
+<p>The intended state is internal access to approved Research indices from users' AI environments through the MCP server. The source does not identify a target-state architecture standard or enterprise architecture review outcome.</p>
+<h2 id="dependencies-and-constraints">Dependencies and Constraints</h2>
+<ul>
+<li>The Research indices must be available and suitable for exposure through the server.</li>
+<li>Users' AI environments must be MCP-capable; supported client products, versions, and transport are not listed.</li>
+<li>Daily jobs migrate data from Azure Databricks to Azure Blob Storage. Research teams own data quality; the app surfaces published data and does not perform data-quality checks.</li>
+<li>The same data is also migrated to Macrobond through an existing process, but Macrobond is not a runtime dependency of this MCP server.</li>
+<li>Dataset approval is performed by Liam Bailey, Adem Certel, and other Research / Modelling &amp; Intelligence members as needed.</li>
+<li>Access is intended for internal users. Application-level enforcement remains unverified, and both HTTP routes responded to requests without credentials during inspection.</li>
+</ul>
+<h2 id="key-functional-and-non-functional-requirements">Key Functional and Non-Functional Requirements</h2>
+<p>Requirements below are limited to what the source states or directly supports. No project-specific numeric service targets have been approved; industry-practice measures and target-setting guidance are recorded below.</p>
+<h3 id="functional-requirements">Functional Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>The server must make Knight Frank-generated Research data available to internal users through an MCP-capable AI environment.</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>The stated dataset scope must include PCL, POL, and Prime Country House indices.</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>The server must expose catalogue and index HTTP APIs and corresponding MCP tools. Deployed bindings use <code>getAvailableIndices</code>, <code>getIndex</code>, <code>search_available_indices</code> and <code>return_index</code>; reconcile these with the earlier stakeholder names.</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>Index retrieval must accept an index code and support the intended date selection. The MCP binding declares optional dates; server-side HTTP date parameters remain unverified.</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>Dataset availability must be approved by designated Research / Modelling &amp; Intelligence stakeholders.</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>Access must be limited to internal users; enforcement remains to be verified and remediated where necessary.</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>Proposed HTTP <code>GET /api/getPerformanceMetrics</code> and <code>GET /api/getAccessMetrics</code> endpoints, with corresponding MCP tools, should provide approved performance and access information only to designated roles. Routes are not deployed; role names, measures, sources and information detail remain to be defined and approved.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="non-functional-requirements">Non-Functional Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement / objective</th>
+<th>Detail to confirm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>Surface the published Research data to approved users.</td>
+<td>Research teams own data quality; the app surfaces source / freshness metadata where available and directs quality concerns to Research.</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Limit use to internal users and approved datasets.</td>
+<td>Authentication, authorization enforcement, and standard access / diagnostic logging</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Host the server and datasets on Azure.</td>
+<td>Resource topology, regions, availability, networking, and recovery objectives</td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>Support internal users' MCP-capable AI environments.</td>
+<td>Supported clients, transport, connectivity requirements, and compatibility expectations</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Restrict performance and access reports to designated roles.</td>
+<td>Role mapping, server-side enforcement, permitted data and detail level, privacy, retention and audit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="industry-practice-service-objectives-and-acceptance-measures">Industry-practice service objectives and acceptance measures</h3>
+<p>Google SRE guidance identifies latency, traffic, errors and saturation as core monitoring signals, and describes availability, request latency, error rate and throughput as common service-level indicators. It recommends objectives based on user expectations rather than aiming for 100% reliability. Microsoft's Azure Well-Architected guidance likewise calls for realistic, stakeholder-agreed targets based on critical user flows, expected demand, dependencies and investment. These are industry practices for selecting measures; they do not establish universal numeric targets for this service. See <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE: Monitoring Distributed Systems</a>, <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE: Service Level Objectives</a>, <a href="https://learn.microsoft.com/en-us/azure/well-architected/reliability/principles">Azure Well-Architected: Reliability principles</a> and <a href="https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/principles">Performance Efficiency principles</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Service dimension</th>
+<th>Industry-practice measure</th>
+<th>Application to the Research MCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Availability and request success</td>
+<td>Eligible requests that return a response meeting the agreed HTTP / MCP contract, as a proportion of all eligible requests over a defined window.</td>
+<td>Define service / protocol success, supported service hours, exclusions and the measurement window for each critical flow. This does not assess Research data correctness. Do not assume 100% availability.</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>End-to-end response-time distribution for user-facing requests; report tail percentiles such as p95 and p99 where traffic supports meaningful estimates, and distinguish successful from failed requests.</td>
+<td>Measure catalogue, index retrieval and MCP calls separately. Agree percentile thresholds from user expectations and realistic end-to-end testing; no generic millisecond target is asserted.</td>
+</tr>
+<tr>
+<td>Traffic and capacity</td>
+<td>Request rate and concurrency, supported by saturation indicators for constrained resources.</td>
+<td>Use forecast demand to design capacity tests. User counts and query volumes are workload-planning inputs, not POC service-success criteria.</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>Failed eligible requests as a proportion of total eligible requests, including transport and dependency failures.</td>
+<td>Define error classification and exclusions, and use the agreed objective and error budget to guide operations. Expected authorization denials are not service failures.</td>
+</tr>
+<tr>
+<td>Data freshness</td>
+<td>Age of the latest source publication or refresh, where source metadata is available.</td>
+<td>Surface source and freshness metadata; align expectations with the reported upstream cadence. Research teams retain responsibility for data quality.</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Measured restoration and data-loss outcomes against recovery time and recovery point objectives (RTO/RPO).</td>
+<td>Set RTO/RPO from business impact and recovery requirements; no generic values are assumed.</td>
+</tr>
+</tbody>
+</table>
+<p>These measures replace POC user-count, query-count and benchmark-question targets. Before production acceptance, the project and service owners must approve service-specific thresholds, measurement windows, service hours, expected load, alert ownership and recovery objectives. Until then, these are industry-grounded design criteria, not an agreed SLO, SLA or delivery commitment.</p>
+<h2 id="risk-and-issues">Risk and Issues</h2>
+<h3 id="risks">Risks</h3>
+<p>These are potential risks inferred from the stated objectives and gaps in the source; they are not recorded assessments.</p>
+<ul>
+<li>The Research-owned upstream publication could fail or provide stale data; Research owns data quality. The app does not assess data quality and should surface source / freshness information where available.</li>
+<li>The tested HTTP routes returned data without credentials; internal-user enforcement has not been demonstrated.</li>
+<li>Compatibility and connectivity may vary across AI environments because supported clients and transport are not listed.</li>
+<li>Deployment topology, networking, monitoring, recovery, and the implementation details for standard access and diagnostic logging remain open.</li>
+</ul>
+<h3 id="issues">Issues</h3>
+<ul>
+<li>The inspected Function App is running, but end-to-end service readiness and project-level approval are not confirmed; the work is described as a proof of concept.</li>
+<li>Research teams own data quality; the app surfaces published data without assessing it. A named Research contact or process for handling user-reported quality issues is not specified.</li>
+<li>Application-level authentication and authorization, supported client compatibility, MCP access controls, and standard access / diagnostic logging remain to be verified; observed settings and proposed remediation are documented above.</li>
+<li>Azure topology, networking and monitoring have been partially assessed; end-to-end connections, alert delivery and recovery remain unverified.</li>
+<li>The named project lead, project sign-off, service-specific objective values, delivery phases, timeline and cost estimates are not confirmed. Use the industry-practice measures above; agree service-specific thresholds after project approval. The project lead and Research team management approve timeframe and costs after To-Be design sign-off; operating escalation arrangements remain open.</li>
+<li>Reporting access roles, performance measures, access information, data sources and permitted detail have not been defined; MCP reporting must enforce approved role access and protect sensitive log content.</li>
+</ul>
+<h2 id="solution-options-and-trade-offs">Solution Options and Trade-offs</h2>
+<h3 id="explored-options">Explored Options</h3>
+<p>No formal options analysis is included in the source. Third-party data and supplier services are outside the scope of this Knight Frank Research MCP.</p>
+<h3 id="recommended-solution">Recommended Solution</h3>
+<p>The solution described is the Knight Frank Research MCP Server, intended to deliver approved Knight Frank Research data to internal users through AI environments. The work is a proof of concept; no project-level approval decision or To-Be sign-off is recorded.</p>
+<h3 id="trade-offs">Trade-offs</h3>
+<p>The stated approach gives Knight Frank a controlled point for choosing which datasets are exposed, rather than relying on direct uploads. The source does not document evaluated trade-offs, costs, or comparisons with alternatives.</p>
+<h2 id="implementation-roadmap">Implementation Roadmap</h2>
+<h3 id="phases">Phases</h3>
+<p>The following are proposed technical gates, not an approved delivery plan. After To-Be sign-off, organize delivery using the standard project structure; the project lead and Research team management approve the timeframe and costs.</p>
+<ol>
+<li><strong>Baseline:</strong> trace data, clients, access, audit and operational ownership; identify the approved index catalogue.</li>
+<li><strong>Design and approval:</strong> agree identity, network, datasets, reporting, recovery, cost and service-specific acceptance targets using the industry-practice measures above. Decide separately whether SQL access is required.</li>
+<li><strong>Implement and test:</strong> in a non-production environment, implement approved changes and test authorized and unauthorized access, client interoperability, data pass-through and available source / freshness metadata, audit, alerting and recovery. Direct data-quality concerns to the Research team.</li>
+<li><strong>Approve and transition:</strong> review evidence and residual risks, approve cutover and rollback, then monitor and review outcomes.</li>
+</ol>
+<h3 id="timeline">Timeline</h3>
+<p>No dates, milestones, or estimates are approved. After the proposed To-Be design is signed off, use the standard project delivery structure; the project lead and Research team management must approve the delivery timeframe and costs.</p>
+<h3 id="key-dependencies">Key Dependencies</h3>
+<ul>
+<li>Document that Research teams own data quality and that users should direct data-quality concerns to the Research team; surface source / freshness metadata where available.</li>
+<li>Verify and remediate authentication and authorization enforcement; validate supported clients / transport and confirm standard access and diagnostic logging.</li>
+<li>Document Azure topology, networking, monitoring, and recovery.</li>
+<li>Agree workload-specific availability, latency, capacity, error and recovery targets after project approval, using the industry-practice measures above. After To-Be design sign-off, prepare the standard project delivery plan and obtain timeframe and cost approval from the project lead and Research team management.</li>
+</ul>
+<p>Daily data migration, API and MCP tool inventory, dataset approval roles, and ongoing support owners have been clarified. The remaining items are open for planning, not documented commitments.</p>
+<h2 id="cost-and-benefits-summary">Cost and Benefits Summary</h2>
+<h3 id="estimated-costs">Estimated Costs</h3>
+<h4 id="as-is-actual-resource-group-costs">As-is: actual resource-group costs</h4>
+<p>The <a href="architecture/azure-mcp-as-is/">as-is assessment</a> records <strong>GBP 104.90</strong> in actual pre-tax charges for the inspected resource group, month to date from 1 to 25 November 2026. This is a snapshot, not a full-month invoice or the isolated Research MCP cost; the group contains other resources and charges may arrive late or be adjusted.</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th style="text-align: right;">Actual pre-tax cost, GBP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Database</td>
+<td style="text-align: right;">97.29</td>
+</tr>
+<tr>
+<td>Microsoft Defender for Cloud</td>
+<td style="text-align: right;">6.75</td>
+</tr>
+<tr>
+<td>Azure Monitor</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td style="text-align: right;">0.19</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td style="text-align: right;">Less than 0.01</td>
+</tr>
+<tr>
+<td>Azure App Service, Functions, Azure Cognitive Search</td>
+<td style="text-align: right;">0.00 reported</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>104.90</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Values are rounded individually; the total uses unrounded amounts. The SQL charge is attributed to the group's <code>mcp-database</code>; its relationship to the Research MCP is unverified. Shared services and resources in other groups or subscriptions, including Databricks, are excluded.</p>
+<h4 id="to-be-illustrative-production-scenario">To-be: illustrative production scenario</h4>
+<p>The following is a <strong>partial estimate</strong>, not an approved budget or complete production cost. It includes SQL as requested and assumes one UK South production environment, 730 hours per month, public pay-as-you-go retail rates, no discounts and no free allowances. It is not a forecast of the existing resource group's bill.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Illustrative monthly usage and rate</th>
+<th style="text-align: right;">Estimated pre-tax cost, GBP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Azure Functions Flex Consumption</td>
+<td>One always-ready group with two 2-GB instances for 730 hours; 100,000 executions at 0.5 seconds each, using 2 GB throughout. Retail baseline USD 0.000005/GB-second, execution USD 0.000019/GB-second and USD 0.000004 per 10 executions. At the planning conversion below: USD 54.50.</td>
+<td style="text-align: right;">43.60</td>
+</tr>
+<tr>
+<td>Azure SQL serverless compute</td>
+<td>General Purpose Gen5, one vCore billed continuously for 730 hours at GBP 0.4904/vCore-hour; no auto-pause assumed.</td>
+<td style="text-align: right;">357.99</td>
+</tr>
+<tr>
+<td>SQL database storage</td>
+<td>32 GB provisioned General Purpose storage at GBP 0.0994/GB-month.</td>
+<td style="text-align: right;">3.18</td>
+</tr>
+<tr>
+<td>Blob data storage</td>
+<td>100 GB Hot ZRS at GBP 0.0180/GB-month.</td>
+<td style="text-align: right;">1.80</td>
+</tr>
+<tr>
+<td>Log Analytics</td>
+<td>10 GB Analytics Logs ingestion at GBP 2.1653/GB; conservatively no free allowance deducted.</td>
+<td style="text-align: right;">21.65</td>
+</tr>
+<tr>
+<td><strong>Priced-component subtotal</strong></td>
+<td>Sum of unrounded amounts, including SQL.</td>
+<td style="text-align: right;"><strong>428.23</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Retail meter prices were checked on 2026-11-25 using the <a href="https://prices.azure.com/api/retail/prices">Azure Retail Prices API</a>. The API returned GBP prices rounded to zero for the very small Functions meters, so this illustration uses their USD rates and an <strong>assumed planning conversion of USD 1 = GBP 0.80</strong>, not a verified exchange rate or contractual price. The other rates are GBP retail prices. Actual Functions cost depends on trigger scaling groups, memory, execution time and burst usage; additional always-ready groups add baseline cost. SQL serverless billing and auto-pause depend on actual compute and memory use. Region, SKU availability and zone-redundancy support must be verified.</p>
+<p><strong>Not priced:</strong> private endpoints, private DNS and connectivity; any gateway or API Management; SQL zone redundancy and additional backup or disaster recovery; storage transactions and data transfer; monitoring retention, alerts and security tooling; Entra licences; Foundry models and Databricks; non-production environments; and support or delivery effort. These can be material. In particular, the subtotal does <strong>not</strong> price the resilience and security requirements of a complete production deployment. Obtain an Azure Pricing Calculator or contractual quote after confirming architecture, capacity, retention, network paths, licence entitlement and workload volumes. Do not compare this monthly partial subtotal directly with the month-to-date as-is resource-group snapshot.</p>
+<p>Third-party data licensing is not applicable to the Research MCP's stated scope.</p>
+<h3 id="expected-benefits">Expected Benefits</h3>
+<p>The source describes the intended benefits as:</p>
+<ul>
+<li>Giving internal users access to Knight Frank Research data in their AI environments.</li>
+<li>Supporting research and editorial work, including market commentary and newsletters.</li>
+<li>Avoiding direct uploads and retaining control over which datasets are made available.</li>
+</ul>
+<p>No benefits have been quantified.</p>
+<h2 id="governance-and-approval">Governance and Approval</h2>
+<h3 id="approvals-required">Approvals Required</h3>
+<p>The proposed To-Be design must be signed off before delivery planning. After sign-off, use the standard project delivery structure, with the project lead and Research team management approving the delivery timeframe and costs. The named project lead, current sign-off status and approved estimates are not specified. Dataset approval is assigned to Liam Bailey, Adem Certel, and other Research / Modelling &amp; Intelligence members as needed.</p>
+<h3 id="governance-oversight">Governance Oversight</h3>
+<p>Innovation Analytics developed the server. Dataset access is approved by Liam Bailey, Adem Certel, and other Research / Modelling &amp; Intelligence members as needed. James Pryor and Toby Merritt, and more broadly the Modelling &amp; Intelligence Department, are responsible for ongoing support and development. Research teams own data quality; the app surfaces published data and users should direct quality issues to Research. Adem Certel confirmed that no additional, project-specific audit requirements are needed beyond normal access monitoring and diagnostic logging. The primary accountable individual, detailed issue-reporting process, and change-control process are not specified.</p>
+<h2 id="compliance">Compliance</h2>
+<p>The clarification states that the indices exposed by the server are Knight Frank-generated, public-facing, and published in regular editorial outputs. No third-party data is delivered by the server; supplier agreements, third-party data licence reviews, and supplier Information Security Questionnaires are therefore outside this solution's scope. Internal-user access controls and standard access / diagnostic logging still need verification and remediation. No formal classification evidence, retention policy, or compliance assessment is included.</p>
+<p>The template and source brief are marked for internal use only; this project document should be handled accordingly.</p>
+<h2 id="support">Support</h2>
+<h3 id="internal">Internal</h3>
+<p>James Pryor and Toby Merritt, and more broadly Modelling &amp; Intelligence, were identified for support and development. The escalation path, service hours and service-level objectives remain to be confirmed.</p>
+<h3 id="third-parties">Third parties</h3>
+<p>No external or third-party data is used or delivered by the Knight Frank Research MCP Server. Macrobond is a destination in an existing parallel data-migration process, not a supplier service or runtime dependency of this MCP server. Third-party data and supplier licensing are outside the solution's remit.</p>
+<h2 id="appendix">Appendix</h2>
+<h3 id="glossary">Glossary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI</td>
+<td>Artificial intelligence</td>
+</tr>
+<tr>
+<td>FastAPI</td>
+<td>Python web framework named in the source as part of the server technology</td>
+</tr>
+<tr>
+<td>FastMCP</td>
+<td>MCP development framework named in the source</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Model Context Protocol, an open standard for connecting AI applications to external systems</td>
+</tr>
+<tr>
+<td>PCL</td>
+<td>Prime Central London</td>
+</tr>
+<tr>
+<td>PII</td>
+<td>Personally identifiable information</td>
+</tr>
+<tr>
+<td>POL</td>
+<td>Prime Outer London</td>
+</tr>
+</tbody>
+</table>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="architecture/azure-mcp-as-is/">As-is Azure architecture</a> — observed resources, access settings, monitoring and evidence gaps.</li>
+<li><a href="architecture/azure-mcp-sql-architecture/">To-be Azure architecture</a> — proposed Blob / Parquet and read-only SQL design, with security and reporting procedures.</li>
+<li><a href="research/mcp-servers-fastapi-fastmcp/">MCP Servers, FastAPI, and FastMCP</a> — technical background and Python examples.</li>
+<li><code>Knight Frank Research MCP Server.docx</code> — source brief in <code>Vault/raw</code>.</li>
+<li>James Pryor, Senior Analyst, Innovation Analytics — project clarifications provided 2026-11-25.</li>
+<li><code>SOD - Solution Overview Document - Template.docx</code> — solution overview template in <code>Vault/templates</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../assets/mermaid-init.js"></script>
+      
+    
+  </body>
+</html>

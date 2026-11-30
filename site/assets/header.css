@@ -1,0 +1,26 @@
+.md-header__button.sod-download {
+  align-items: center;
+  display: flex;
+  font-size: .7rem;
+  font-weight: 700;
+  gap: .3rem;
+  white-space: nowrap;
+}
+
+.sod-download .md-icon {
+  display: flex;
+}
+
+.sod-download__short {
+  display: none;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .sod-download__full {
+    display: none;
+  }
+
+  .sod-download__short {
+    display: inline;
+  }
+}

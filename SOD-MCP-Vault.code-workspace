@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/.obsidian": true,
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/build": true
+    },
+    "debug.internalConsoleOptions": "neverOpen"
+  }
+}
