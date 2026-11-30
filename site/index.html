@@ -111,6 +111,11 @@
       <span class="sod-download__full">Download SOD</span>
       <span class="sod-download__short">SOD</span>
     </a>
+    <a class="md-header__button sod-poc" href="projects/Knight%20Frank%20Research%20MCP%20Server/poc/client/index.html" target="_blank" rel="noopener" aria-label="Open the Research MCP proof of concept">
+      <span class="md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2z"/></svg></span>
+      <span class="sod-poc__full">Open POC</span>
+      <span class="sod-poc__short">POC</span>
+    </a>
     
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
@@ -210,24 +215,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Home
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="." class="md-nav__link md-nav__link--active">
         
   
@@ -244,47 +231,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#folders" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Folders
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-loop" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Loop
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -764,36 +710,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#folders" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Folders
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-loop" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Loop
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -810,21 +726,6 @@
 
 
 <h1 id="sod-mcp">SOD-MCP</h1>
-<p>I dump raw stuff into <code>/raw</code>. AI turns it into clean notes in <code>/wiki</code>. That's it.</p>
-<h2 id="folders">Folders</h2>
-<ul>
-<li><code>/raw</code> — anything I capture: notes, PDFs, screenshots, links</li>
-<li><code>/wiki</code> — clean notes written by AI</li>
-<li><code>/projects</code> — active work, one folder per project, each with its own README</li>
-<li><code>/archive</code> — processed <code>/raw</code> files land here so I can see what's been handled</li>
-</ul>
-<h2 id="the-loop">The Loop</h2>
-<ol>
-<li>Write or drop anything into <code>/raw</code>.</li>
-<li>Run an AI agent with the prompt in <code>translate.md</code>.</li>
-<li>Read the updated <code>/wiki</code>.</li>
-</ol>
-<p>The whole folder is a git repo, so nothing is ever lost.</p>
 <h1 id="goals">Goals</h1>
 <ul>
 <li>[ ] Make the approved Knight Frank Research indices available to internal users through MCP-capable AI environments. See the <a href="projects/Knight%20Frank%20Research%20MCP%20Server/architecture/mcp-access-addendum/">developer and business-user access addendum</a>.</li>
@@ -874,10 +775,10 @@
 <p>Open the local address shown by MkDocs, normally <code>http://127.0.0.1:8000</code>.
 The Research MCP POC page links to a Research Explorer that calls the supplied HTTP APIs. Browser use requires the API owner to allow the site's origin and confirm access controls.</p>
 <h2 id="local-webserver-container">Local webserver container</h2>
-<p>After generating the SOD Word download in the <code>site</code> directory, rebuild and deploy the wiki with:</p>
+<p>Rebuild and deploy the wiki with:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">deploy-local</span><span class="p">.</span><span class="n">ps1</span>
 </code></pre></div>
-<p>The script builds the wiki in a temporary directory, copies it into <code>site</code> without removing the generated SOD Word download, then deploys it to <code>C:\Source\Repos\WebServer\sites\SOD-MCP</code>. It verifies the homepage, solution overview, and both Word downloads over HTTP. Start the existing webserver container separately if it is not running. The script does not generate the SOD Word download, restart the container, or remove old files from the destination.</p>
+<p>The script builds the wiki in a temporary directory, copies it into <code>site</code>, and regenerates the SOD Word download with Quarto. It then deploys the site to <code>C:\Source\Repos\WebServer\sites\SOD-MCP</code> and verifies the homepage, solution overview, and both Word downloads over HTTP. Start the existing webserver container separately if it is not running. The script does not restart the container or remove old files from the destination.</p>
 <h2 id="github-pages-deployment">GitHub Pages deployment</h2>
 <p>The workflow in <code>.github/workflows/deploy-docs.yml</code> builds the site on pushes to the <code>master</code> branch and deploys it through GitHub Pages. In the GitHub repository settings, set <strong>Pages &gt; Build and deployment &gt; Source</strong> to <strong>GitHub Actions</strong>.</p>
 <p>The workflow also exports the current Solution Overview Document to Word, including its diagrams, using <code>Vault/templates/SOD - Solution Overview Document - Template.docx</code> for Word styles and page layout. It publishes the document next to the overview page. Download it from <strong>Download SOD</strong> in the header or from the overview page. The download is generated by the workflow and is not available in a normal local MkDocs preview. Unchanged exports are cached using the overview, both Azure infrastructure SVGs, Word template, workflow, and Pages URL; changes to these inputs trigger a fresh export. Rendering is retried once on timeout and fails the build if it cannot complete.</p>

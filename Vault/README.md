@@ -1,22 +1,5 @@
 # SOD-MCP
 
-I dump raw stuff into `/raw`. AI turns it into clean notes in `/wiki`. That's it.
-
-## Folders
-
-- `/raw` — anything I capture: notes, PDFs, screenshots, links
-- `/wiki` — clean notes written by AI
-- `/projects` — active work, one folder per project, each with its own README
-- `/archive` — processed `/raw` files land here so I can see what's been handled
-
-## The Loop
-
-1. Write or drop anything into `/raw`.
-2. Run an AI agent with the prompt in `translate.md`.
-3. Read the updated `/wiki`.
-
-The whole folder is a git repo, so nothing is ever lost.
-
 # Goals
 
 - [ ] Make the approved Knight Frank Research indices available to internal users through MCP-capable AI environments. See the [developer and business-user access addendum](projects/Knight%20Frank%20Research%20MCP%20Server/architecture/mcp-access-addendum.md).
@@ -81,13 +64,13 @@ The Research MCP POC page links to a Research Explorer that calls the supplied H
 
 ## Local webserver container
 
-After generating the SOD Word download in the `site` directory, rebuild and deploy the wiki with:
+Rebuild and deploy the wiki with:
 
 ```powershell
 .\scripts\deploy-local.ps1
 ```
 
-The script builds the wiki in a temporary directory, copies it into `site` without removing the generated SOD Word download, then deploys it to `C:\Source\Repos\WebServer\sites\SOD-MCP`. It verifies the homepage, solution overview, and both Word downloads over HTTP. Start the existing webserver container separately if it is not running. The script does not generate the SOD Word download, restart the container, or remove old files from the destination.
+The script builds the wiki in a temporary directory, copies it into `site`, and regenerates the SOD Word download with Quarto. It then deploys the site to `C:\Source\Repos\WebServer\sites\SOD-MCP` and verifies the homepage, solution overview, and both Word downloads over HTTP. Start the existing webserver container separately if it is not running. The script does not restart the container or remove old files from the destination.
 
 ## GitHub Pages deployment
 

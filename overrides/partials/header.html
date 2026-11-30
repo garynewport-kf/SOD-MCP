@@ -34,6 +34,11 @@
       <span class="sod-download__full">Download SOD</span>
       <span class="sod-download__short">SOD</span>
     </a>
+    <a class="md-header__button sod-poc" href="{{ 'projects/Knight%20Frank%20Research%20MCP%20Server/poc/client/index.html' | url }}" target="_blank" rel="noopener" aria-label="Open the Research MCP proof of concept">
+      <span class="md-icon">{% include ".icons/material/open-in-new.svg" %}</span>
+      <span class="sod-poc__full">Open POC</span>
+      <span class="sod-poc__short">POC</span>
+    </a>
     {% if config.theme.palette %}
       {% if not config.theme.palette is mapping %}
         {% include "partials/palette.html" %}

@@ -1,4 +1,5 @@
-.md-header__button.sod-download {
+.md-header__button.sod-download,
+.md-header__button.sod-poc {
   align-items: center;
   display: flex;
   font-size: .7rem;
@@ -7,20 +8,24 @@
   white-space: nowrap;
 }
 
-.sod-download .md-icon {
+.sod-download .md-icon,
+.sod-poc .md-icon {
   display: flex;
 }
 
-.sod-download__short {
+.sod-download__short,
+.sod-poc__short {
   display: none;
 }
 
 @media screen and (max-width: 44.984375em) {
-  .sod-download__full {
+  .sod-download__full,
+  .sod-poc__full {
     display: none;
   }
 
-  .sod-download__short {
+  .sod-download__short,
+  .sod-poc__short {
     display: inline;
   }
 }

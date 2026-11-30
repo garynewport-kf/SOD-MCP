@@ -12,15 +12,6 @@ $overview = Join-Path $site 'projects\Knight Frank Research MCP Server\index.htm
 $docx = Join-Path $site 'projects\Knight Frank Research MCP Server\Knight-Frank-Research-MCP-SOD.docx'
 $researchDocx = Join-Path $site 'projects\Knight Frank Research MCP Server\research\Knight Frank Research MCP Server - Documentation.docx'
 
-if (-not (Test-Path -LiteralPath $index -PathType Leaf)) {
-    throw "Built site not found at $site. Build the site before deploying."
-}
-if (-not (Test-Path -LiteralPath $docx -PathType Leaf)) {
-    throw "The generated SOD Word document is missing from $site. Generate it before deploying."
-}
-if (-not (Test-Path -LiteralPath $researchDocx -PathType Leaf)) {
-    throw "The research documentation Word document is missing from $site."
-}
 if (-not (Test-Path -LiteralPath $sites -PathType Container)) {
     throw "Webserver sites directory not found at $sites."
 }
@@ -42,6 +33,85 @@ finally {
         Remove-Item -LiteralPath $buildDir -Recurse -Force
     }
 }
+
+function Generate-SodWordDocument {
+    $root = Split-Path $PSScriptRoot -Parent
+    $projectDir = Join-Path $root 'Vault\projects\Knight Frank Research MCP Server'
+    $source = Join-Path $projectDir 'README.md'
+    $template = Join-Path $root 'Vault\templates\SOD - Solution Overview Document - Template.docx'
+    $quartoCommand = Get-Command quarto -ErrorAction SilentlyContinue
+
+    if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+        throw "The SOD source document is missing: $source"
+    }
+    if (-not (Test-Path -LiteralPath $template -PathType Leaf)) {
+        throw "The SOD Word template is missing: $template"
+    }
+    if (-not $quartoCommand) {
+        throw "Quarto is required to generate the SOD Word document, but 'quarto' was not found in PATH."
+    }
+
+    $sourceText = Get-Content -LiteralPath $source -Raw
+    $firstTitleMatch = [regex]::Match($sourceText, '(?m)^# (?<title>[^\r\n]+)\r?$')
+    if (-not $firstTitleMatch.Success) {
+        throw "The SOD source must start with a Markdown title."
+    }
+
+    $projectUrl = "$($SiteUrl.TrimEnd('/'))/projects/Knight%20Frank%20Research%20MCP%20Server"
+    $content = [regex]::Replace($sourceText, '^# [^\r\n]+\r?\n', '', 1)
+    $content = [regex]::Replace($content, '(?m)^```mermaid\s*$', '```{mermaid}')
+    $content = $content.Replace('(architecture/azure-mcp-as-is.md)', "($projectUrl/architecture/azure-mcp-as-is/)")
+    $content = $content.Replace('(architecture/azure-mcp-sql-architecture.md)', "($projectUrl/architecture/azure-mcp-sql-architecture/)")
+    $content = $content.Replace('(architecture/mcp-access-addendum.md)', "($projectUrl/architecture/mcp-access-addendum/)")
+    $content = $content.Replace('(research/mcp-servers-fastapi-fastmcp.md)', "($projectUrl/research/mcp-servers-fastapi-fastmcp/)")
+    $content = $content.Replace('(research/oxford-economics.md)', "($projectUrl/research/oxford-economics/)")
+    $content = $content.Replace('(research/macrobond.md)', "($projectUrl/research/macrobond/)")
+    $content = $content.Replace('(poc/README.md)', "($projectUrl/poc/)")
+    $content = $content.Replace('(research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx)', "($projectUrl/research/Knight%20Frank%20Research%20MCP%20Server%20-%20Documentation.docx)")
+
+    $qmdDir = Join-Path ([System.IO.Path]::GetTempPath()) ("sod-mcp-qmd-" + [guid]::NewGuid().ToString())
+    New-Item -ItemType Directory -Path $qmdDir | Out-Null
+    $qmdName = 'sod.qmd'
+    $outputName = 'sod.docx'
+    $qmd = Join-Path $qmdDir $qmdName
+    $output = Join-Path $qmdDir $outputName
+    Set-Content -LiteralPath $qmd -Value $content -Encoding UTF8
+
+    try {
+        Push-Location $qmdDir
+        try {
+            & $quartoCommand.Source render $qmdName --to docx --output $outputName `
+                --reference-doc $template `
+                --metadata "title=Solution Overview Document (SOD)" `
+                --metadata "subtitle=$($firstTitleMatch.Groups['title'].Value)" `
+                --resource-path $projectDir `
+                --shift-heading-level-by=-1
+            if ($LASTEXITCODE -ne 0) {
+                throw "SOD Word document rendering failed with exit code $LASTEXITCODE."
+            }
+        }
+        finally {
+            Pop-Location
+        }
+
+        if (-not (Test-Path -LiteralPath $output -PathType Leaf)) {
+            throw "Quarto completed without creating the SOD Word document."
+        }
+        $docxDir = Split-Path $docx -Parent
+        if (-not (Test-Path -LiteralPath $docxDir -PathType Container)) {
+            New-Item -ItemType Directory -Path $docxDir | Out-Null
+        }
+        Copy-Item -LiteralPath $output -Destination $docx -Force
+        Write-Host "Generated SOD Word document: $docx"
+    }
+    finally {
+        if (Test-Path -LiteralPath $qmdDir -PathType Container) {
+            Remove-Item -LiteralPath $qmdDir -Recurse -Force
+        }
+    }
+}
+
+Generate-SodWordDocument
 
 & robocopy $site $destination /E /XJ /R:2 /W:1 /NFL /NDL /NJH /NJS
 if ($LASTEXITCODE -ge 8) {
