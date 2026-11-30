@@ -1,6 +1,5 @@
-site_name: KF Documentation
-site_description: Architecture, process, and business documentation for Knight Frank Hub
-
+site_name: SOD - Knight Frank Research MCP Server
+site_description: Architecture, process, and business documentation for Knight Frank Research MCP Server
 docs_dir: Vault
 
 theme:
