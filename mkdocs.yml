@@ -48,3 +48,5 @@ nav:
           - User access addendum: projects/Knight Frank Research MCP Server/architecture/mcp-access-addendum.md
       - Proof of concept:
           - POC status and validation: projects/Knight Frank Research MCP Server/poc/README.md
+      - Governance and privacy:
+          - DPIA screening questionnaire (draft, Word): projects/Knight Frank Research MCP Server/Knight Frank DPIA Screening Questionnaire v3 - completed draft.docx
